@@ -71,7 +71,7 @@
       <div class="mt-5 light-card rounded-2xl p-4">
         <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
           <span class="text-slate-700">Selected Spots & Food Progress</span>
-          <span id="progressText" class="font-mono-code text-emerald-600">0 / 0 Selected (0%)</span>
+          <span id="progressText" class="font-mono-code text-emerald-600">0 / 23 Selected (0%)</span>
         </div>
         <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200/60">
           <div id="progressBar" class="bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -187,7 +187,7 @@
       <div id="dayTabs" class="grid grid-cols-7 gap-1.5"></div>
     </div>
 
-    <!-- ACTIVE DAY CARD + NEXT / PREVIOUS BUTTONS -->
+    <!-- ACTIVE DAY CARD + CHECK ALL PER DAY + NEXT / PREVIOUS BUTTONS -->
     <div id="activeDayContainer"></div>
 
   </main>
@@ -211,7 +211,8 @@
   </div>
 
   <script>
-    let checkedItems = JSON.parse(localStorage.getItem('sg_light_checked') || '{}');
+    // ALWAYS START FRESH ON EVERY PAGE OPEN / REFRESH (NO LOCALSTORAGE)
+    let checkedItems = {};
     let introStep = 1;
     let currentDayIndex = 0;
 
@@ -441,6 +442,27 @@
       return 'bg-slate-100 text-slate-700 border-slate-300';
     }
 
+    function isDayFullyChecked(dayObj) {
+      const allIds = [...dayObj.spots.map(s => s.id), ...dayObj.foods.map(f => f.id)];
+      return allIds.length > 0 && allIds.every(id => !!checkedItems[id]);
+    }
+
+    function toggleCheckAllForDay(dayIndex) {
+      const dayObj = itineraryDays[dayIndex];
+      const allIds = [...dayObj.spots.map(s => s.id), ...dayObj.foods.map(f => f.id)];
+      const shouldCheck = !isDayFullyChecked(dayObj);
+
+      allIds.forEach(id => {
+        if (shouldCheck) {
+          checkedItems[id] = true;
+        } else {
+          delete checkedItems[id];
+        }
+      });
+
+      renderActiveDay();
+    }
+
     function renderDayTabs() {
       const tabsContainer = document.getElementById('dayTabs');
       document.getElementById('stepIndicator').textContent = `Day ${currentDayIndex + 1} of ${itineraryDays.length}`;
@@ -471,6 +493,7 @@
       const isConfirmed = dayObj.status === 'CONFIRMED';
       const isFirst = currentDayIndex === 0;
       const isLast = currentDayIndex === itineraryDays.length - 1;
+      const allCheckedThisDay = isDayFullyChecked(dayObj);
 
       const spotsHtml = dayObj.spots.map(item => `
         <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/80 hover:bg-slate-100/90 border border-slate-200/80 cursor-pointer transition">
@@ -541,9 +564,19 @@
                 <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">${dayObj.title}</h3>
               </div>
             </div>
-            <span class="text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider ${isConfirmed ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 border border-slate-300'}">
-              ${isConfirmed ? '✅ Confirmed' : '📝 Proposed'}
-            </span>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleCheckAllForDay(${currentDayIndex})"
+                class="text-xs font-extrabold px-3 py-1.5 rounded-xl border transition ${
+                  allCheckedThisDay
+                    ? 'bg-slate-800 text-white border-slate-800 hover:bg-slate-700'
+                    : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                }">
+                ${allCheckedThisDay ? '☑ Uncheck Day' : '☐ Check All Day'}
+              </button>
+              <span class="text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider ${isConfirmed ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 border border-slate-300'}">
+                ${isConfirmed ? '✅ Confirmed' : '📝 Proposed'}
+              </span>
+            </div>
           </div>
 
           <div class="space-y-4">
@@ -593,8 +626,7 @@
       } else {
         delete checkedItems[id];
       }
-      localStorage.setItem('sg_light_checked', JSON.stringify(checkedItems));
-      updateProgress();
+      renderActiveDay();
     }
 
     function updateProgress() {
@@ -617,14 +649,12 @@
     }
 
     function resetSelections() {
-      if (confirm('Clear all checked items?')) {
-        checkedItems = {};
-        localStorage.removeItem('sg_light_checked');
-        renderActiveDay();
-      }
+      checkedItems = {};
+      currentDayIndex = 0;
+      renderActiveDay();
     }
 
-    // CLEAN CRISP VECTOR PDF GENERATOR (NO BLANK PAGES, NO EMOJI GLITCHES)
+    // PURE JSPDF VECTOR GENERATOR (NO BLANK PAGES, STARTS AT TOP OF PAGE 1)
     function generatePDF() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
@@ -642,8 +672,8 @@
         }
       }
 
-      // Header Banner
-      doc.setFillColor(225, 29, 72); // Rose 600
+      // Top Header Banner
+      doc.setFillColor(225, 29, 72);
       doc.rect(margin, y - 5, maxWidth, 16, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
@@ -669,7 +699,6 @@
       doc.text('Outbound: Cebu Pacific 5J 803 (Ref: RJ39XP) | Dec 26, 8:20 PM MNL T3 -> Dec 27, 12:10 AM SIN T4 | 20kg + 7kg | PH Travel Tax PAID', margin + 3, y + 10.5);
       doc.text('Return: Philippine Airlines PR 502 (Ref: FI8BAV) | Jan 2, 8:45 PM SIN T2 -> Jan 3, 12:40 AM MNL T1 | 30kg + 7kg', margin + 3, y + 15);
 
-      // Passenger Table inside box
       const rows = [
         ['Passenger Name', '5J 803 (MNL-SIN)', 'PR 502 (SIN-MNL)'],
         ['Ms. Dynia Adriano (Adult)', 'Seat 31E (20kg)', 'Seat 43A (30kg)'],
@@ -717,7 +746,6 @@
         const totalLines = 2 + spotsToPrint.length + selectedFoods.length;
         checkPageBreak(totalLines * 5 + 8);
 
-        // Day Title Bar
         if (dayObj.status === 'CONFIRMED') {
           doc.setFillColor(236, 253, 245);
           doc.setDrawColor(16, 185, 129);
@@ -737,7 +765,6 @@
         doc.text(dayObj.title, margin + 3, y + 8.5);
         y += 13;
 
-        // Spots
         spotsToPrint.forEach(s => {
           checkPageBreak(5);
           doc.setFont('helvetica', 'normal');
@@ -749,7 +776,6 @@
           y += split.length * 4.3;
         });
 
-        // Foods
         selectedFoods.forEach(f => {
           checkPageBreak(5);
           doc.setFont('helvetica', 'bold');
@@ -767,7 +793,7 @@
       doc.save('Singapore-Itinerary-Dynia-Santos.pdf');
     }
 
-    // Initialize popup & Day 1 view on load
+    // Initialize fresh on load
     renderFlightIntro();
     renderActiveDay();
   </script>
