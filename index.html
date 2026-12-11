@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Byahe ni Alvir — 7-Day Singapore Interactive Itinerary & Checklist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .sg-hero-bg {
+      background-image: linear-gradient(to bottom, rgba(11, 17, 32, 0.72), rgba(11, 17, 32, 0.96)),
+        url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .custom-checkbox:checked + div .item-title {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- HERO HEADER -->
+  <header class="sg-hero-bg border-b border-slate-800/80 pt-8 pb-10 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-rose-600/20 text-rose-300 border border-rose-500/30">
+          🇸🇬 Byahe ni Alvir • Custom Trip Planner
+        </span>
+        <span class="font-mono-code text-xs text-slate-300 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-700/70">
+          Dec 26, 2026 – Jan 2, 2027 • 4 Pax
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+        7-Day Singapore Adventure
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+        I-check ang mga spots at pagkain na gusto niyong puntahan at tikman! Kapag tapos na, i-tap ang <strong class="text-white">"Send Selection to Alvir"</strong> sa baba para ma-lock na natin ang bookings.
+      </p>
+
+      <!-- PROGRESS BAR -->
+      <div class="mt-6 glass-card rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-2">
+          <span class="text-slate-300">Trip Bucket List Progress</span>
+          <span id="progressText" class="font-mono-code text-emerald-400">0 / 0 Selected (0%)</span>
+        </div>
+        <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+          <div id="progressBar" class="bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 -mt-4 space-y-6">
+
+    <!-- FLIGHT, BAGGAGE & SEAT MANIFEST (COLLAPSIBLE) -->
+    <section class="glass-card rounded-2xl overflow-hidden shadow-xl">
+      <button onclick="toggleFlights()" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-800/40 transition">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">✈️</span>
+          <div>
+            <h2 class="font-bold text-base sm:text-lg text-white">Confirmed Flight, Baggage & Seat Details</h2>
+            <p class="text-xs text-slate-400">Cebu Pacific (RJ39XP) & Philippine Airlines (FI8BAV) • PH Travel Tax PAID</p>
+          </div>
+        </div>
+        <span id="flightChevron" class="text-slate-400 text-sm font-mono-code bg-slate-800 px-2.5 py-1 rounded-lg">Hide ▲</span>
+      </button>
+
+      <div id="flightDetailsBody" class="px-5 pb-5 pt-2 border-t border-slate-800 space-y-5">
+        <!-- Outbound & Return Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- MNL -> SIN -->
+          <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Outbound • Cebu Pacific</span>
+              <span class="font-mono-code text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">Ref: RJ39XP</span>
+            </div>
+            <p class="font-bold text-white text-base">Flight 5J 803 • MNL (T3) → SIN (T4)</p>
+            <p class="text-xs text-slate-300 mt-1">Depart: <strong>Dec 26, 2026 • 8:20 PM</strong></p>
+            <p class="text-xs text-slate-300">Arrive: <strong>Dec 27, 2026 • 12:10 AM</strong> (3h 50m)</p>
+            <div class="mt-3 pt-2.5 border-t border-slate-800 flex flex-wrap gap-2 text-[11px]">
+              <span class="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded">✅ PH Travel Tax PAID (₱6,480)</span>
+              <span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded">GO Easy • 20kg Checked + 7kg Cabin</span>
+            </div>
+          </div>
+
+          <!-- SIN -> MNL -->
+          <div class="bg-slate-900/90 border border-sky-500/30 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Return • Philippine Airlines</span>
+              <span class="font-mono-code text-xs bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded">Ref: FI8BAV</span>
+            </div>
+            <p class="font-bold text-white text-base">Flight PR 502 • SIN (T2) → MNL (T1)</p>
+            <p class="text-xs text-slate-300 mt-1">Depart: <strong>Jan 2, 2027 • 8:45 PM</strong></p>
+            <p class="text-xs text-slate-300">Arrive: <strong>Jan 3, 2027 • 12:40 AM (+1)</strong> (3h 55m)</p>
+            <div class="mt-3 pt-2.5 border-t border-slate-800 flex flex-wrap gap-2 text-[11px]">
+              <span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Booking ID: 1808833185</span>
+              <span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Economy • 30kg Checked + 7kg Cabin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passenger Manifest Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-900 text-slate-400 uppercase text-[11px]">
+              <tr>
+                <th class="py-2.5 px-3">Passenger Name</th>
+                <th class="py-2.5 px-3">MNL → SIN (5J 803)</th>
+                <th class="py-2.5 px-3">SIN → MNL (PR 502)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 bg-slate-950/60">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">Ms. Dynia Adriano <span class="text-[11px] text-slate-400 font-normal">(Adult)</span></td>
+                <td class="py-2.5 px-3 font-mono-code text-amber-300">Seat 31E • 20kg + 7kg</td>
+                <td class="py-2.5 px-3 font-mono-code text-sky-300">Seat 43A • 30kg + 7kg</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">Mr. John Arnel Santos <span class="text-[11px] text-slate-400 font-normal">(Adult)</span></td>
+                <td class="py-2.5 px-3 font-mono-code text-amber-300">Seat 31C • 20kg + 7kg</td>
+                <td class="py-2.5 px-3 font-mono-code text-sky-300">Seat 43B • 30kg + 7kg</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">Ms. Marife Bacuetes <span class="text-[11px] text-slate-400 font-normal">(Adult)</span></td>
+                <td class="py-2.5 px-3 font-mono-code text-amber-300">Seat 31D • 20kg + 7kg</td>
+                <td class="py-2.5 px-3 font-mono-code text-sky-300">Seat 43J • 30kg + 7kg</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">Ms. Alexandra Danielle Santos <span class="text-[11px] text-slate-400 font-normal">(Child)</span></td>
+                <td class="py-2.5 px-3 font-mono-code text-amber-300">Seat 31F • 20kg + 7kg</td>
+                <td class="py-2.5 px-3 font-mono-code text-sky-300">Seat 43K • 30kg + 7kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC UNIVERSAL STUDIOS SINGAPORE (USS) DAY PICKER -->
+    <section class="glass-card rounded-2xl p-5 border border-rose-500/30 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-400">🎢 Priority Question for Ticket Booking</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Kailan niyo gusto mag-Universal Studios Singapore?</h2>
+        </div>
+        <span class="text-xs text-slate-300 bg-slate-800/90 px-3 py-1 rounded-full self-start">Auto-adjusts itinerary</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 mb-4">
+        Mas maluwag ang pila kapag <strong>Tuesday (Dec 29)</strong> o <strong>Wednesday (Dec 30)</strong>. Pili kayo sa baba at kusa nang mag-aadjust ang buong schedule:
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="ussSelector">
+        <button onclick="setUssDay(2)" data-day="2" class="uss-btn p-3 rounded-xl border text-left transition">
+          <div class="text-xs font-bold text-slate-400">Day 2 • Mon</div>
+          <div class="font-bold text-sm text-white">Dec 28, 2026</div>
+          <div class="text-[11px] text-slate-400 mt-1">Weekday</div>
+        </button>
+        <button onclick="setUssDay(3)" data-day="3" class="uss-btn p-3 rounded-xl border text-left transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-400">Day 3 • Tue</span>
+            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">BEST</span>
+          </div>
+          <div class="font-bold text-sm text-white">Dec 29, 2026</div>
+          <div class="text-[11px] text-emerald-300 mt-1">Less Crowd</div>
+        </button>
+        <button onclick="setUssDay(4)" data-day="4" class="uss-btn p-3 rounded-xl border text-left transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-400">Day 4 • Wed</span>
+            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">BEST</span>
+          </div>
+          <div class="font-bold text-sm text-white">Dec 30, 2026</div>
+          <div class="text-[11px] text-emerald-300 mt-1">Less Crowd</div>
+        </button>
+        <button onclick="setUssDay(5)" data-day="5" class="uss-btn p-3 rounded-xl border text-left transition">
+          <div class="text-xs font-bold text-amber-400">Day 5 • Thu</div>
+          <div class="font-bold text-sm text-white">Dec 31, 2026</div>
+          <div class="text-[11px] text-amber-300 mt-1">NYE Peak Crowd</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7-DAY ITINERARY CONTAINER -->
+    <div id="itineraryContainer" class="space-y-5"></div>
+
+  </main>
+
+  <!-- FLOATING BOTTOM ACTION BAR -->
+  <div class="fixed bottom-0 inset-x-0 bg-slate-950/90 backdrop-blur-md border-t border-slate-800 p-3.5 z-40">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm">
+        <div class="text-slate-400">Selected USS Date:</div>
+        <div id="footerUssLabel" class="font-bold text-emerald-400">Tuesday, Dec 29, 2026</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="resetSelections()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+          Reset
+        </button>
+        <button onclick="openSummaryModal()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white shadow-lg shadow-rose-950/50 transition">
+          Send Selection to Alvir 📤
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY MODAL -->
+  <div id="summaryModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">📋 Ready to Send to Alvir</h3>
+        <button onclick="closeSummaryModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-300">I-copy ang summary sa baba at i-paste sa Messenger/Viber chat kay Alvir:</p>
+      <textarea id="summaryOutput" rows="12" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono-code text-slate-200 focus:outline-none"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeSummaryModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300">Close</button>
+        <button onclick="copySummary()" id="copyBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          Copy Summary 📋
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedUssDay = 3; // Default: Day 3 (Tuesday, Dec 29)
+    let checkedItems = JSON.parse(localStorage.getItem('sg_alvir_checked') || '{}');
+
+    const dayDates = {
+      1: "Day 1 • Sunday, Dec 27, 2026",
+      2: "Day 2 • Monday, Dec 28, 2026",
+      3: "Day 3 • Tuesday, Dec 29, 2026",
+      4: "Day 4 • Wednesday, Dec 30, 2026",
+      5: "Day 5 • Thursday, Dec 31, 2026 (New Year's Eve)",
+      6: "Day 6 • Friday, Jan 1, 2027 (New Year's Day)",
+      7: "Day 7 • Saturday, Jan 2, 2027 (Departure)"
+    };
+
+    // Modular day themes so USS day swaps cleanly with City/Marina Bay days
+    const modules = {
+      arrival: {
+        title: "Touchdown Singapore, Grab Transfer & Hotel Rest",
+        badge: "Arrival Day",
+        spots: [
+          { id: "d1_immig", name: "Changi T4 Arrival & SG Arrival Card Clearance (12:10 AM)", type: "FREE", note: "Submit SGAC 3 days before flight" },
+          { id: "d1_grab", name: "Grab Ride from Changi T4 to Hotel (TBA)", type: "PAID", note: "6-seater GrabCar recommended for 4 pax + 4 luggage" },
+          { id: "d1_checkin", name: "Hotel Check-in & Late-Morning Rest", type: "INCLUDED", note: "Bawi ng tulog after midnight arrival" },
+          { id: "d1_bugis", name: "Afternoon Warm-up Walk: Bugis Street & Haji Lane", type: "FREE", note: "Street art, souvenirs & chill coffee" }
+        ],
+        foods: [
+          { id: "f1_kaya", name: "Ya Kun Kaya Toast & Soft-Boiled Eggs", note: "Classic SG breakfast/merienda" },
+          { id: "f1_murtabak", name: "Singapore Zam Zam Murtabak (Kampong Glam)", note: "Famous beef/chicken murtabak" }
+        ]
+      },
+      uss: {
+        title: "Sentosa Island: Universal Studios Singapore & Skyline Luge",
+        badge: "🎢 Theme Park Day",
+        spots: [
+          { id: "uss_park", name: "Universal Studios Singapore (Full Day Rides & Shows)", type: "PAID / TICKETED", note: "Transformers, Battlestar Galactica, Mummy, Minion Land" },
+          { id: "uss_luge", name: "Skyline Luge & Skyride Sentosa ('Lube')", type: "PAID / TICKETED", note: "4-ride combo recommended; super fun downhill kart!" },
+          { id: "uss_siloso", name: "Siloso Beach Sunset Walk & Sentosa Express", type: "FREE", note: "Free beach access & boardwalk" },
+          { id: "uss_wings", name: "Wings of Time Fireworks Symphony (8:40 PM)", type: "PAID / TICKETED", note: "Optional night laser & fireworks show by the beach" }
+        ],
+        foods: [
+          { id: "fuss_mel", name: "Mel's Drive-In Burgers & Fries (Inside USS)", note: "50s retro diner vibe" },
+          { id: "fuss_malaysian", name: "Malaysian Food Street (Resorts World Sentosa)", note: "Char Kway Teow, Penang Laksa & Claypot Rice" }
+        ]
+      },
+      marina: {
+        title: "Marina Bay Icons & Gardens by the Bay",
+        badge: "Iconic SG",
+        spots: [
+          { id: "mb_merlion", name: "Merlion Park & Marina Bay Waterfront Photo Walk", type: "FREE", note: "Best morning photos before midday sun" },
+          { id: "mb_gbb_domes", name: "Gardens by the Bay: Flower Dome & Cloud Forest", type: "PAID / TICKETED", note: "Air-conditioned indoor waterfall & Avatar/floral exhibits" },
+          { id: "mb_supertree", name: "Supertree Grove & Garden Rhapsody Light Show (7:45 PM)", type: "FREE", note: "Iconic musical light show under the Supertrees" },
+          { id: "mb_spectra", name: "Spectra Light & Water Show at Marina Bay Sands (9:00 PM)", type: "FREE", note: "Fountain & laser show at Event Plaza" }
+        ],
+        foods: [
+          { id: "fmb_laupasat", name: "Lau Pa Sat Satay Street (Evening)", type: "FOOD", note: "Grilled chicken, beef & prawn satay under the stars" },
+          { id: "fmb_crab", name: "Singapore Chilli Crab with Fried Mantou", note: "Must-try national dish" }
+        ]
+      },
+      orchard_fort: {
+        title: "Fort Canning Spiral Stairs, library@orchard & Shopping",
+        badge: "IG Spots & City",
+        spots: [
+          { id: "of_tunnel", name: "Fort Canning Park Tree Tunnel (Paikot na Hagdan)", type: "FREE", note: "Go around 8:30 AM for shorter photo queue" },
+          { id: "of_library", name: "library@orchard (Orchard Gateway Level 3 & 4)", type: "FREE", note: "Aesthetic curved bookshelves — keep voices low" },
+          { id: "of_orchard", name: "Orchard Road Shopping & Takashimaya", type: "FREE", note: "Window shopping & luxury/streetwear brands" },
+          { id: "of_clarkequay", name: "Clarke Quay Riverside Evening Stroll", type: "FREE", note: "Colorful riverside nightlife & photo spot" }
+        ],
+        foods: [
+          { id: "fof_icecream", name: "$1.50 Orchard Road Ice Cream Sandwich", note: "Wafer or rainbow bread ice cream cart" },
+          { id: "fof_bakkutteh", name: "Song Fa Bak Kut Teh (Pork Rib Soup)", note: "Free-flow peppery pork broth!" }
+        ]
+      },
+      culture_nye: {
+        title: "Chinatown, Little India & New Year's Eve Festivities",
+        badge: "Culture & NYE",
+        spots: [
+          { id: "cu_buddha", name: "Buddha Tooth Relic Temple & Chinatown Street Market", type: "FREE", note: "Best spot for cheap SG ref magnets & keychains" },
+          { id: "cu_littleindia", name: "Little India, Sri Veeramakaliamman Temple & Mustafa Centre", type: "FREE", note: "24-hour mega shopping for chocolates & perfumes" },
+          { id: "cu_nye", name: "Marina Bay / Clarke Quay New Year's Eve Countdown", type: "FREE", note: "Arrive early to secure fireworks viewing spot" }
+        ],
+        foods: [
+          { id: "fcu_maxwell", name: "Tian Tian Hainanese Chicken Rice (Maxwell Food Centre)", note: "Michelin Bib Gourmand chicken rice" },
+          { id: "fcu_laksa", name: "Singapore Laksa & Carrot Cake (Chai Tow Kway)", note: "Savory hawker favorites" }
+        ]
+      },
+      wildlife_chill: {
+        title: "New Year's Day: Singapore Zoo / River Wonders OR Free & Easy",
+        badge: "Family Day",
+        spots: [
+          { id: "wl_zoo", name: "Singapore Zoo OR River Wonders (Pandas & Boat Ride)", type: "PAID / TICKETED", note: "Great for kids & family!" },
+          { id: "wl_nightsafari", name: "Night Safari Tram Ride (Optional Evening)", type: "PAID / TICKETED", note: "World's first nocturnal wildlife park" },
+          { id: "wl_vivo", name: "VivoCity Mall & HarbourFront Chill Shopping", type: "FREE", note: "Alternative indoor mall day if skipping zoo" }
+        ],
+        foods: [
+          { id: "fwl_toastbox", name: "Toast Box Nanyang Kopi & Curry Chicken", note: "Comfort local meal" },
+          { id: "fwl_popiah", name: "Fresh Popiah & Hainanese Curry Rice", note: "Light & filling local snacks" }
+        ]
+      },
+      departure: {
+        title: "Lunchtime Checkout → Jewel Changi Vortex, Canopy Park & Flight Home",
+        badge: "✈️ Departure Day",
+        spots: [
+          { id: "dep_checkout", name: "12:00 NN Hotel Check-out & Grab to Jewel Changi Airport", type: "PAID", note: "Early baggage drop / Jewel luggage storage" },
+          { id: "dep_vortex", name: "HSBC Rain Vortex (World's Tallest Indoor Waterfall)", type: "FREE", note: "Centerpiece of Jewel Changi — great for group photos" },
+          { id: "dep_canopy", name: "Jewel Canopy Park, Discovery Slides & Hedge/Mirror Maze", type: "PAID / TICKETED", note: "Top floor of Jewel Changi (Level 5)" },
+          { id: "dep_shop", name: "Last-Minute Shopping (Irvin's Salted Egg, Bacha Coffee, Charles & Keith)", type: "FREE", note: "Tax-free airport & Jewel shopping" },
+          { id: "dep_flight", name: "Proceed to Terminal 2 for PAL Flight PR 502 (8:45 PM)", type: "INCLUDED", note: "Be at T2 gate by 7:15 PM" }
+        ],
+        foods: [
+          { id: "fdep_shake", name: "Shake Shack / Burger & Lobster / Song Fa at Jewel Changi", note: "Farewell SG lunch/dinner" },
+          { id: "fdep_bengawan", name: "Bengawan Solo Pandan Chiffon Cake (Pasalubong)", note: "Must-buy box to bring home to Manila!" }
+        ]
+      }
+    };
+
+    function getScheduleOrder(ussDay) {
+      // Base order for days 2, 3, 4, 5
+      let middle = [
+        { day: 2, key: 'marina' },
+        { day: 3, key: 'orchard_fort' },
+        { day: 4, key: 'culture_nye' },
+        { day: 5, key: 'wildlife_chill' }
+      ];
+      // Assign USS to selected day, shift others cleanly
+      const nonUssKeys = ['marina', 'orchard_fort', 'culture_nye', 'wildlife_chill'];
+      let idx = 0;
+      const resolved = middle.map(slot => {
+        if (slot.day === ussDay) {
+          return { day: slot.day, key: 'uss' };
+        } else {
+          return { day: slot.day, key: nonUssKeys[idx++] };
+        }
+      });
+
+      return [
+        { day: 1, key: 'arrival' },
+        ...resolved,
+        { day: 6, key: nonUssKeys[3] },
+        { day: 7, key: 'departure' }
+      ];
+    }
+
+    function badgeStyle(type) {
+      if (type === 'FREE') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      if (type === 'PAID / TICKETED') return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+      if (type === 'PAID') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+      return 'bg-slate-700/70 text-slate-300 border-slate-600';
+    }
+
+    function renderItinerary() {
+      const container = document.getElementById('itineraryContainer');
+      const schedule = getScheduleOrder(selectedUssDay);
+
+      // Update USS selector buttons
+      document.querySelectorAll('.uss-btn').forEach(btn => {
+        const d = Number(btn.dataset.day);
+        if (d === selectedUssDay) {
+          btn.className = 'uss-btn p-3 rounded-xl border-2 border-rose-500 bg-rose-500/15 text-left transition shadow-lg shadow-rose-950/30';
+        } else {
+          btn.className = 'uss-btn p-3 rounded-xl border border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-left transition';
+        }
+      });
+
+      document.getElementById('footerUssLabel').textContent = dayDates[selectedUssDay].replace(/^Day \d • /, '');
+
+      container.innerHTML = schedule.map(({ day, key }) => {
+        const mod = modules[key];
+        const isUss = key === 'uss';
+
+        const spotsHtml = mod.spots.map(item => `
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800/90 cursor-pointer transition">
+            <input type="checkbox" class="custom-checkbox mt-1 w-4 h-4 accent-rose-500 rounded cursor-pointer"
+              data-id="${item.id}" data-label="${item.name} [${item.type}]" data-day="${dayDates[day]}"
+              ${checkedItems[item.id] ? 'checked' : ''} onchange="toggleCheck(this)">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="item-title text-xs sm:text-sm font-semibold text-white">${item.name}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeStyle(item.type)}">${item.type}</span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">${item.note}</p>
+            </div>
+          </label>
+        `).join('');
+
+        const foodsHtml = mod.foods.map(food => `
+          <label class="flex items-start gap-3 p-2.5 rounded-xl bg-amber-950/20 hover:bg-amber-950/35 border border-amber-500/20 cursor-pointer transition">
+            <input type="checkbox" class="custom-checkbox mt-1 w-4 h-4 accent-amber-500 rounded cursor-pointer"
+              data-id="${food.id}" data-label="🍜 FOOD: ${food.name}" data-day="${dayDates[day]}"
+              ${checkedItems[food.id] ? 'checked' : ''} onchange="toggleCheck(this)">
+            <div class="flex-1">
+              <div class="item-title text-xs sm:text-sm font-semibold text-amber-200">${food.name}</div>
+              <p class="text-[11px] text-slate-400">${food.note}</p>
+            </div>
+          </label>
+        `).join('');
+
+        return `
+          <article class="glass-card rounded-2xl p-5 shadow-lg ${isUss ? 'ring-2 ring-rose-500/60' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+              <div>
+                <div class="text-xs font-mono-code font-semibold text-rose-400">${dayDates[day]}</div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${mod.title}</h3>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${isUss ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300'}">
+                ${mod.badge}
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">📍 Spots & Activities (Check all you want to do)</div>
+                <div class="space-y-2">${spotsHtml}</div>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-2">🍽️ Must-Try Food Stops (Check cravings)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${foodsHtml}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateProgress();
+    }
+
+    function setUssDay(day) {
+      selectedUssDay = day;
+      renderItinerary();
+    }
+
+    function toggleCheck(el) {
+      const id = el.dataset.id;
+      if (el.checked) {
+        checkedItems[id] = { label: el.dataset.label, day: el.dataset.day };
+      } else {
+        delete checkedItems[id];
+      }
+      localStorage.setItem('sg_alvir_checked', JSON.stringify(checkedItems));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const allBoxes = document.querySelectorAll('.custom-checkbox');
+      const checkedCount = Array.from(allBoxes).filter(b => b.checked).length;
+      const total = allBoxes.length;
+      const pct = total ? Math.round((checkedCount / total) * 100) : 0;
+
+      document.getElementById('progressText').textContent = `${checkedCount} / ${total} Selected (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function toggleFlights() {
+      const body = document.getElementById('flightDetailsBody');
+      const chev = document.getElementById('flightChevron');
+      body.classList.toggle('hidden');
+      chev.textContent = body.classList.contains('hidden') ? 'Show ▼' : 'Hide ▲';
+    }
+
+    function resetSelections() {
+      if (confirm('I-clear lahat ng na-check?')) {
+        checkedItems = {};
+        localStorage.removeItem('sg_alvir_checked');
+        renderItinerary();
+      }
+    }
+
+    function openSummaryModal() {
+      const lines = [
+        "🇸🇬 BYAHE NI ALVIR — SINGAPORE CLIENT SELECTION",
+        "Passengers: Ms. Dynia Adriano, Mr. John Arnel Santos, Ms. Marife Bacuetes, Ms. Alexandra Danielle Santos (4 Pax)",
+        `🎢 Preferred Universal Studios Day: ${dayDates[selectedUssDay]}`,
+        "----------------------------------------"
+      ];
+
+      const grouped = {};
+      Object.values(checkedItems).forEach(entry => {
+        if (!grouped[entry.day]) grouped[entry.day] = [];
+        grouped[entry.day].push(`✅ ${entry.label}`);
+      });
+
+      const days = Object.keys(grouped);
+      if (days.length === 0) {
+        lines.push("(Wala pang na-check na spots/food — paki-check muna ang mga gusto niyo!)");
+      } else {
+        days.forEach(d => {
+          lines.push(`\n📅 ${d}`);
+          grouped[d].forEach(item => lines.push(item));
+        });
+      }
+
+      document.getElementById('summaryOutput').value = lines.join('\n');
+      const modal = document.getElementById('summaryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summaryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copySummary() {
+      const textarea = document.getElementById('summaryOutput');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied! ✅';
+      setTimeout(() => { btn.textContent = 'Copy Summary 📋'; }, 2000);
+    }
+
+    renderItinerary();
+  </script>
+</body>
+</html>
