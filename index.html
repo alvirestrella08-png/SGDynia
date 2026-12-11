@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>7-Day Singapore Itinerary & Checklist</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -210,17 +210,10 @@
     </div>
   </div>
 
-  <!-- HIDDEN PRINT/PDF TEMPLATE CONTAINER -->
-  <div id="pdfRenderWrapper" style="display: none;">
-    <div id="pdfContent" style="padding: 28px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #0f172a; background: #ffffff;">
-      <!-- Populated dynamically when generating PDF -->
-    </div>
-  </div>
-
   <script>
     let checkedItems = JSON.parse(localStorage.getItem('sg_light_checked') || '{}');
     let introStep = 1;
-    let currentDayIndex = 0; // 0 = Day 1 ... 6 = Day 7
+    let currentDayIndex = 0;
 
     // 2-STEP FLIGHT INTRO POPUP (CEBU PACIFIC -> PAL)
     function renderFlightIntro() {
@@ -321,19 +314,19 @@
       renderFlightIntro();
     }
 
-    // 7-DAY SCHEDULE DATA (DAY 1 & DAY 3 CONFIRMED, OTHERS PROPOSED)
+    // 7-DAY SCHEDULE DATA
     const itineraryDays = [
       {
         shortDay: "Dec 27",
-        dayLabel: "Day 1 • Sunday, Dec 27, 2026",
+        dayLabel: "Day 1 - Sunday, Dec 27, 2026",
         status: "CONFIRMED",
         icon: "🦁",
-        title: "Changi Airport Arrival → Grab to Hotel → Merlion Park",
+        title: "Changi Airport Arrival -> Grab to Hotel -> Merlion Park",
         spots: [
           { id: "d1_changi", icon: "🛬", name: "Touchdown Singapore Changi Airport T4 (12:10 AM)", type: "CONFIRMED", note: "Immigration & baggage claim" },
           { id: "d1_grab", icon: "🚖", name: "Grab Ride from Changi Airport to Hotel", type: "CONFIRMED", note: "6-seater GrabCar for 4 pax + luggage" },
           { id: "d1_hotel", icon: "🏨", name: "Hotel Check-in & Morning Rest", type: "CONFIRMED", note: "Rest and freshen up after midnight arrival" },
-          { id: "d1_merlion", icon: "🦁", name: "Merlion Park & Marina Bay Waterfront Walk", type: "CONFIRMED • FREE", note: "Iconic Singapore Merlion photo op!" }
+          { id: "d1_merlion", icon: "🦁", name: "Merlion Park & Marina Bay Waterfront Walk", type: "CONFIRMED - FREE", note: "Iconic Singapore Merlion photo op!" }
         ],
         foods: [
           { id: "f1_kaya", icon: "🥪", name: "Ya Kun Kaya Toast & Soft-Boiled Eggs", note: "Classic Singapore breakfast" },
@@ -342,7 +335,7 @@
       },
       {
         shortDay: "Dec 28",
-        dayLabel: "Day 2 • Monday, Dec 28, 2026",
+        dayLabel: "Day 2 - Monday, Dec 28, 2026",
         status: "PROPOSED",
         icon: "🌺",
         title: "Gardens by the Bay & Marina Bay Sands",
@@ -358,12 +351,12 @@
       },
       {
         shortDay: "Dec 29",
-        dayLabel: "Day 3 • Tuesday, Dec 29, 2026",
+        dayLabel: "Day 3 - Tuesday, Dec 29, 2026",
         status: "CONFIRMED",
         icon: "🎢",
         title: "Universal Studios Singapore (USS) & Skyline Luge",
         spots: [
-          { id: "d3_uss", icon: "🎢", name: "Universal Studios Singapore (Full Day Adventure)", type: "CONFIRMED • TICKETED", note: "Transformers, Battlestar Galactica, Mummy, Minion Land" },
+          { id: "d3_uss", icon: "🎢", name: "Universal Studios Singapore (Full Day Adventure)", type: "CONFIRMED - TICKETED", note: "Transformers, Battlestar Galactica, Mummy, Minion Land" },
           { id: "d3_luge", icon: "🏎️", name: "Skyline Luge & Skyride Sentosa", type: "PAID / TICKETED", note: "Downhill gravity kart & scenic chairlift" },
           { id: "d3_siloso", icon: "🏖️", name: "Siloso Beach Sunset Walk & Sentosa Express", type: "FREE", note: "Relaxing beach walk after rides" }
         ],
@@ -374,12 +367,12 @@
       },
       {
         shortDay: "Dec 30",
-        dayLabel: "Day 4 • Wednesday, Dec 30, 2026",
+        dayLabel: "Day 4 - Wednesday, Dec 30, 2026",
         status: "PROPOSED",
         icon: "📸",
         title: "Fort Canning Spiral Stairs, library@orchard & Orchard Road",
         spots: [
-          { id: "d4_tunnel", icon: "🌀", name: "Fort Canning Park Tree Tunnel (Paikot na Hagdan)", type: "FREE", note: "Best visited at 8:30 AM for shorter queue" },
+          { id: "d4_tunnel", icon: "🌀", name: "Fort Canning Park Tree Tunnel (Spiral Stairs)", type: "FREE", note: "Best visited at 8:30 AM for shorter queue" },
           { id: "d4_library", icon: "📚", name: "library@orchard (Orchard Gateway Level 3 & 4)", type: "FREE", note: "Iconic curved bookshelves photo spot" },
           { id: "d4_orchard", icon: "🛍️", name: "Orchard Road Shopping & Takashimaya", type: "FREE", note: "Main shopping belt in Singapore" },
           { id: "d4_clarke", icon: "🌉", name: "Clarke Quay Riverside Evening Stroll", type: "FREE", note: "Colorful riverside lights at night" }
@@ -391,7 +384,7 @@
       },
       {
         shortDay: "Dec 31",
-        dayLabel: "Day 5 • Thursday, Dec 31, 2026 (New Year's Eve)",
+        dayLabel: "Day 5 - Thursday, Dec 31, 2026 (New Year's Eve)",
         status: "PROPOSED",
         icon: "🎆",
         title: "Chinatown, Little India & New Year's Eve Countdown",
@@ -407,7 +400,7 @@
       },
       {
         shortDay: "Jan 1",
-        dayLabel: "Day 6 • Friday, Jan 1, 2027 (New Year's Day)",
+        dayLabel: "Day 6 - Friday, Jan 1, 2027 (New Year's Day)",
         status: "PROPOSED",
         icon: "🐼",
         title: "Singapore Zoo / River Wonders OR Free & Easy Day",
@@ -423,10 +416,10 @@
       },
       {
         shortDay: "Jan 2",
-        dayLabel: "Day 7 • Saturday, Jan 2, 2027 (Departure)",
+        dayLabel: "Day 7 - Saturday, Jan 2, 2027 (Departure)",
         status: "PROPOSED",
         icon: "💎",
-        title: "Lunchtime Checkout → Jewel Changi Vortex, Canopy Park & Flight Home",
+        title: "Lunchtime Checkout -> Jewel Changi Vortex, Canopy Park & Flight Home",
         spots: [
           { id: "d7_checkout", icon: "🧳", name: "12:00 NN Hotel Check-out & Grab to Jewel Changi", type: "PAID", note: "Early luggage drop at Changi Airport" },
           { id: "d7_vortex", icon: "🌊", name: "HSBC Rain Vortex (World's Tallest Indoor Waterfall)", type: "FREE", note: "Iconic Jewel centerpiece for group photos" },
@@ -482,7 +475,7 @@
       const spotsHtml = dayObj.spots.map(item => `
         <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/80 hover:bg-slate-100/90 border border-slate-200/80 cursor-pointer transition">
           <input type="checkbox" class="custom-checkbox mt-1 w-4 h-4 accent-rose-600 rounded cursor-pointer"
-            data-id="${item.id}" data-label="${item.icon} ${item.name} [${item.type}]" data-day="${dayObj.dayLabel}"
+            data-id="${item.id}"
             ${checkedItems[item.id] ? 'checked' : ''} onchange="toggleCheck(this)">
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
@@ -498,7 +491,7 @@
       const foodsHtml = dayObj.foods.map(food => `
         <label class="flex items-start gap-3 p-2.5 rounded-xl bg-amber-50/60 hover:bg-amber-100/60 border border-amber-200/80 cursor-pointer transition">
           <input type="checkbox" class="custom-checkbox mt-1 w-4 h-4 accent-amber-600 rounded cursor-pointer"
-            data-id="${food.id}" data-label="${food.icon} FOOD: ${food.name}" data-day="${dayObj.dayLabel}"
+            data-id="${food.id}"
             ${checkedItems[food.id] ? 'checked' : ''} onchange="toggleCheck(this)">
           <div class="flex-1">
             <div class="flex items-center gap-1.5">
@@ -596,7 +589,7 @@
     function toggleCheck(el) {
       const id = el.dataset.id;
       if (el.checked) {
-        checkedItems[id] = { label: el.dataset.label, day: el.dataset.day };
+        checkedItems[id] = true;
       } else {
         delete checkedItems[id];
       }
@@ -605,7 +598,6 @@
     }
 
     function updateProgress() {
-      // Count across ALL 7 days, not just current tab
       let total = 0;
       itineraryDays.forEach(d => {
         total += d.spots.length + d.foods.length;
@@ -632,88 +624,147 @@
       }
     }
 
-    // GENERATE & DOWNLOAD PDF FILE DIRECTLY
+    // CLEAN CRISP VECTOR PDF GENERATOR (NO BLANK PAGES, NO EMOJI GLITCHES)
     function generatePDF() {
-      const btn = document.getElementById('pdfBtn');
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<span>Generating PDF... ⏳</span>';
-      btn.disabled = true;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
 
-      let daysHtml = '';
+      const margin = 14;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const maxWidth = pageWidth - margin * 2;
+      let y = 16;
+
+      function checkPageBreak(neededHeight) {
+        if (y + neededHeight > pageHeight - 14) {
+          doc.addPage();
+          y = 16;
+        }
+      }
+
+      // Header Banner
+      doc.setFillColor(225, 29, 72); // Rose 600
+      doc.rect(margin, y - 5, maxWidth, 16, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13);
+      doc.text('SINGAPORE TRAVEL ITINERARY & CONFIRMED FLIGHTS', margin + 4, y + 2);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.text('7-Day Singapore Adventure (Dec 26, 2026 - Jan 2, 2027) | 4 Pax', margin + 4, y + 8);
+      y += 17;
+
+      // Flights Summary Box
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(203, 213, 225);
+      doc.roundedRect(margin, y, maxWidth, 43, 2, 2, 'FD');
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.text('CONFIRMED FLIGHTS & PASSENGER MANIFEST', margin + 3, y + 5.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.text('Outbound: Cebu Pacific 5J 803 (Ref: RJ39XP) | Dec 26, 8:20 PM MNL T3 -> Dec 27, 12:10 AM SIN T4 | 20kg + 7kg | PH Travel Tax PAID', margin + 3, y + 10.5);
+      doc.text('Return: Philippine Airlines PR 502 (Ref: FI8BAV) | Jan 2, 8:45 PM SIN T2 -> Jan 3, 12:40 AM MNL T1 | 30kg + 7kg', margin + 3, y + 15);
+
+      // Passenger Table inside box
+      const rows = [
+        ['Passenger Name', '5J 803 (MNL-SIN)', 'PR 502 (SIN-MNL)'],
+        ['Ms. Dynia Adriano (Adult)', 'Seat 31E (20kg)', 'Seat 43A (30kg)'],
+        ['Mr. John Arnel Santos (Adult)', 'Seat 31C (20kg)', 'Seat 43B (30kg)'],
+        ['Ms. Marife Bacuetes (Adult)', 'Seat 31D (20kg)', 'Seat 43J (30kg)'],
+        ['Ms. Alexandra Danielle Santos (Child)', 'Seat 31F (20kg)', 'Seat 43K (30kg)']
+      ];
+
+      let ty = y + 18.5;
+      rows.forEach((row, idx) => {
+        if (idx === 0) {
+          doc.setFillColor(226, 232, 240);
+          doc.rect(margin + 3, ty, maxWidth - 6, 4.5, 'F');
+          doc.setFont('helvetica', 'bold');
+        } else {
+          doc.setFont('helvetica', 'normal');
+        }
+        doc.setFontSize(7.8);
+        doc.text(row[0], margin + 5, ty + 3.2);
+        doc.text(row[1], margin + 95, ty + 3.2);
+        doc.text(row[2], margin + 140, ty + 3.2);
+        ty += 4.5;
+      });
+
+      y += 49;
+
+      // Section Header
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text('SELECTED & CONFIRMED DAILY ITINERARY', margin, y);
+      y += 5;
+
+      // Itinerary Days Loop
       itineraryDays.forEach(dayObj => {
         const selectedSpots = dayObj.spots.filter(s => checkedItems[s.id]);
         const selectedFoods = dayObj.foods.filter(f => checkedItems[f.id]);
 
-        // Always include Confirmed days or any day with checked items
-        if (dayObj.status === 'CONFIRMED' || selectedSpots.length > 0 || selectedFoods.length > 0) {
-          const itemsToShow = (selectedSpots.length > 0 || selectedFoods.length > 0)
-            ? [
-                ...selectedSpots.map(s => `<li style="margin-bottom:4px;">✅ <strong>${s.name}</strong> <span style="font-size:10px; color:#475569;">[${s.type}]</span></li>`),
-                ...selectedFoods.map(f => `<li style="margin-bottom:4px; color:#92400e;">🍽️ <strong>FOOD:</strong> ${f.name}</li>`)
-              ].join('')
-            : dayObj.spots.map(s => `<li style="margin-bottom:4px;">✅ <strong>${s.name}</strong> <span style="font-size:10px; color:#475569;">[${s.type}]</span></li>`).join('');
+        const spotsToPrint = selectedSpots.length > 0
+          ? selectedSpots
+          : (dayObj.status === 'CONFIRMED' ? dayObj.spots : []);
 
-          daysHtml += `
-            <div style="margin-bottom:14px; padding:12px; border:1px solid #cbd5e1; border-radius:8px; page-break-inside:avoid;">
-              <div style="font-size:11px; font-weight:700; color:#e11d48; text-transform:uppercase;">${dayObj.dayLabel} (${dayObj.status})</div>
-              <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:6px;">${dayObj.title}</div>
-              <ul style="margin:0; padding-left:18px; font-size:12px; color:#1e293b;">
-                ${itemsToShow}
-              </ul>
-            </div>
-          `;
+        if (spotsToPrint.length === 0 && selectedFoods.length === 0) return;
+
+        const totalLines = 2 + spotsToPrint.length + selectedFoods.length;
+        checkPageBreak(totalLines * 5 + 8);
+
+        // Day Title Bar
+        if (dayObj.status === 'CONFIRMED') {
+          doc.setFillColor(236, 253, 245);
+          doc.setDrawColor(16, 185, 129);
+        } else {
+          doc.setFillColor(248, 250, 252);
+          doc.setDrawColor(203, 213, 225);
         }
+        doc.roundedRect(margin, y, maxWidth, 10, 1.5, 1.5, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8);
+        doc.setTextColor(dayObj.status === 'CONFIRMED' ? 5 : 225, dayObj.status === 'CONFIRMED' ? 150 : 29, dayObj.status === 'CONFIRMED' ? 105 : 72);
+        doc.text(`${dayObj.dayLabel.toUpperCase()} [${dayObj.status}]`, margin + 3, y + 4);
+
+        doc.setFontSize(9);
+        doc.setTextColor(15, 23, 42);
+        doc.text(dayObj.title, margin + 3, y + 8.5);
+        y += 13;
+
+        // Spots
+        spotsToPrint.forEach(s => {
+          checkPageBreak(5);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.2);
+          doc.setTextColor(30, 41, 59);
+          const line = `[x] ${s.name}  (${s.type})`;
+          const split = doc.splitTextToSize(line, maxWidth - 6);
+          doc.text(split, margin + 4, y);
+          y += split.length * 4.3;
+        });
+
+        // Foods
+        selectedFoods.forEach(f => {
+          checkPageBreak(5);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.2);
+          doc.setTextColor(146, 64, 14);
+          const line = `[FOOD] ${f.name}`;
+          const split = doc.splitTextToSize(line, maxWidth - 6);
+          doc.text(split, margin + 4, y);
+          y += split.length * 4.3;
+        });
+
+        y += 3;
       });
 
-      if (!daysHtml) {
-        daysHtml = `<p style="font-size:12px; color:#64748b;">No optional spots checked yet.</p>`;
-      }
-
-      const pdfContainer = document.getElementById('pdfContent');
-      pdfContainer.innerHTML = `
-        <div style="border-bottom:2px solid #e11d48; padding-bottom:12px; margin-bottom:16px;">
-          <div style="font-size:11px; font-weight:700; color:#e11d48; text-transform:uppercase;">Singapore Travel Itinerary & Confirmed Flights</div>
-          <h1 style="margin:4px 0 0 0; font-size:22px; font-weight:800; color:#0f172a;">7-Day Singapore Adventure (Dec 26, 2026 – Jan 2, 2027)</h1>
-        </div>
-
-        <div style="margin-bottom:16px; padding:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
-          <div style="font-size:12px; font-weight:800; margin-bottom:6px; color:#0f172a;">✈️ CONFIRMED FLIGHTS & PASSENGER MANIFEST (4 PAX)</div>
-          <p style="margin:0 0 6px 0; font-size:11px;"><strong>Outbound (Cebu Pacific 5J 803 • Ref: RJ39XP):</strong> Dec 26, 8:20 PM MNL T3 → Dec 27, 12:10 AM SIN T4 (20kg Checked + 7kg Cabin | PH Travel Tax PAID ₱6,480)</p>
-          <p style="margin:0 0 8px 0; font-size:11px;"><strong>Return (Philippine Airlines PR 502 • Ref: FI8BAV):</strong> Jan 2, 8:45 PM SIN T2 → Jan 3, 12:40 AM MNL T1 (30kg Checked + 7kg Cabin)</p>
-          <table style="width:100%; border-collapse:collapse; font-size:11px;">
-            <tr style="background:#e2e8f0; text-align:left;">
-              <th style="padding:5px; border:1px solid #cbd5e1;">Passenger</th>
-              <th style="padding:5px; border:1px solid #cbd5e1;">5J 803 Seat</th>
-              <th style="padding:5px; border:1px solid #cbd5e1;">PR 502 Seat</th>
-            </tr>
-            <tr><td style="padding:5px; border:1px solid #cbd5e1;">Ms. Dynia Adriano (Adult)</td><td style="padding:5px; border:1px solid #cbd5e1;">31E</td><td style="padding:5px; border:1px solid #cbd5e1;">43A</td></tr>
-            <tr><td style="padding:5px; border:1px solid #cbd5e1;">Mr. John Arnel Santos (Adult)</td><td style="padding:5px; border:1px solid #cbd5e1;">31C</td><td style="padding:5px; border:1px solid #cbd5e1;">43B</td></tr>
-            <tr><td style="padding:5px; border:1px solid #cbd5e1;">Ms. Marife Bacuetes (Adult)</td><td style="padding:5px; border:1px solid #cbd5e1;">31D</td><td style="padding:5px; border:1px solid #cbd5e1;">43J</td></tr>
-            <tr><td style="padding:5px; border:1px solid #cbd5e1;">Ms. Alexandra Danielle Santos (Child)</td><td style="padding:5px; border:1px solid #cbd5e1;">31F</td><td style="padding:5px; border:1px solid #cbd5e1;">43K</td></tr>
-          </table>
-        </div>
-
-        <div style="font-size:13px; font-weight:800; margin-bottom:8px; color:#0f172a;">📅 SELECTED & CONFIRMED ITINERARY</div>
-        ${daysHtml}
-      `;
-
-      const wrapper = document.getElementById('pdfRenderWrapper');
-      wrapper.style.display = 'block';
-
-      const opt = {
-        margin: 0.35,
-        filename: 'Singapore-Itinerary-Dynia-Santos.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-      };
-
-      html2pdf().set(opt).from(pdfContainer).save().then(() => {
-        wrapper.style.display = 'none';
-        btn.innerHTML = '<span>PDF Downloaded! ✅</span>';
-        btn.disabled = false;
-        setTimeout(() => { btn.innerHTML = originalText; }, 2500);
-      });
+      doc.save('Singapore-Itinerary-Dynia-Santos.pdf');
     }
 
     // Initialize popup & Day 1 view on load
