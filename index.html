@@ -40,15 +40,132 @@
     .animate-pop {
       animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+    .vertical-tab-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body class="min-h-screen pb-28 antialiased selection:bg-rose-500 selection:text-white">
 
+  <!-- LEFT-SIDE FLOATING TAB BUTTON -->
+  <button onclick="openDocsDrawer()" class="fixed left-0 top-1/2 -translate-y-1/2 z-40 bg-slate-900 hover:bg-rose-600 text-white px-2 py-4 rounded-r-2xl shadow-xl border border-l-0 border-slate-700 transition-all flex flex-col items-center gap-2 group">
+    <span class="text-base group-hover:scale-110 transition">📂</span>
+    <span class="vertical-tab-text text-[11px] font-extrabold tracking-widest uppercase">Docs & Vouchers</span>
+  </button>
+
+  <!-- LEFT-SIDE DRAWER (SLIDE-OUT PANEL) -->
+  <div id="docsDrawerOverlay" onclick="closeDocsDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="docsDrawer" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div>
+        <h2 class="font-extrabold text-slate-900 text-base flex items-center gap-2">📂 Travel Documents</h2>
+        <p class="text-[11px] text-slate-500 mt-0.5">Tap any file to preview or download</p>
+      </div>
+      <button onclick="closeDocsDrawer()" class="w-8 h-8 rounded-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold text-sm flex items-center justify-center transition">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-5">
+      <!-- Flight E-Tickets -->
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 mb-2.5 px-1 flex items-center gap-1.5">
+          <span>✈️</span> Flight E-Tickets (PDF)
+        </div>
+        <div class="space-y-2">
+          <button onclick="openDocViewer('CebpacDynia.pdf', 'pdf', 'Cebu Pacific 5J 803 (MNL → SIN)', 'Ref: RJ39XP • Dec 26, 2026')" class="w-full text-left p-3 rounded-xl bg-amber-50/70 hover:bg-amber-100/80 border border-amber-200 transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">5J</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs text-slate-900 truncate">CebpacDynia.pdf</div>
+              <div class="text-[10px] text-amber-800 font-semibold">Dec 26 • MNL → SIN (RJ39XP)</div>
+            </div>
+            <span class="text-xs text-slate-400">👁️</span>
+          </button>
+
+          <button onclick="openDocViewer('PAL%20ETICKET.pdf', 'pdf', 'Philippine Airlines PR 502 (SIN → MNL)', 'Ref: FI8BAV • Jan 2, 2027')" class="w-full text-left p-3 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200 transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-blue-900 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">PR</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs text-slate-900 truncate">PAL ETICKET.pdf</div>
+              <div class="text-[10px] text-blue-900 font-semibold">Jan 2 • SIN → MNL (FI8BAV)</div>
+            </div>
+            <span class="text-xs text-slate-400">👁️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hotel Vouchers -->
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 mb-2.5 px-1 flex items-center gap-1.5">
+          <span>🏨</span> Hotel Vouchers (JPG)
+        </div>
+        <div class="space-y-2">
+          <button onclick="openDocViewer('Dec26-Imperial%202.jpg', 'img', 'Hotel Voucher: Imperial (Page 2)', 'Check-in: Dec 26, 2026')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200 hover:border-rose-200 transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 text-base flex items-center justify-center shrink-0">🏨</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs text-slate-900 truncate">Dec26-Imperial 2.jpg</div>
+              <div class="text-[10px] text-slate-500">Dec 26–30 • Imperial Hotel</div>
+            </div>
+            <span class="text-xs text-slate-400">👁️</span>
+          </button>
+
+          <button onclick="openDocViewer('Dec26-Imperial%203.jpg', 'img', 'Hotel Voucher: Imperial (Page 3)', 'Check-in: Dec 26, 2026')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-rose-50/70 border border-slate-200 hover:border-rose-200 transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 text-base flex items-center justify-center shrink-0">🏨</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs text-slate-900 truncate">Dec26-Imperial 3.jpg</div>
+              <div class="text-[10px] text-slate-500">Dec 26–30 • Imperial Hotel</div>
+            </div>
+            <span class="text-xs text-slate-400">👁️</span>
+          </button>
+
+          <button onclick="openDocViewer('Dec30-Vanda.jpg', 'img', 'Hotel Voucher: Vanda', 'Check-in: Dec 30, 2026')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-200 transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 text-base flex items-center justify-center shrink-0">🛏️</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs text-slate-900 truncate">Dec30-Vanda.jpg</div>
+              <div class="text-[10px] text-slate-500">Dec 30–Jan 2 • Vanda</div>
+            </div>
+            <span class="text-xs text-slate-400">👁️</span>
+          </button>
+
+          <button onclick="openDocViewer('Dec30-Clove.jpg', 'img', 'Hotel Voucher: Clove', 'Check-in: Dec 30, 2026')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-200 transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 text-base flex items-center justify-center shrink-0">🛏️</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs text-slate-900 truncate">Dec30-Clove.jpg</div>
+              <div class="text-[10px] text-slate-500">Dec 30–Jan 2 • Clove</div>
+            </div>
+            <span class="text-xs text-slate-400">👁️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 text-center">
+      Tip: Save copies offline on your phone for immigration check.
+    </div>
+  </aside>
+
+  <!-- DOCUMENT PREVIEW POP-UP MODAL -->
+  <div id="docViewerModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <div class="min-w-0">
+          <h3 id="docViewerTitle" class="font-extrabold text-sm sm:text-base text-slate-900 truncate">Document Preview</h3>
+          <p id="docViewerSubtitle" class="text-[11px] text-slate-500 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="docViewerOpenLink" href="#" target="_blank" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition">
+            Open Full ↗
+          </a>
+          <button onclick="closeDocViewer()" class="w-8 h-8 rounded-full bg-white border border-slate-200 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition">✕</button>
+        </div>
+      </div>
+      <div id="docViewerContent" class="flex-1 bg-slate-100 overflow-auto p-3 sm:p-4 flex items-center justify-center min-h-[60vh]">
+        <!-- Image or PDF iframe injected here -->
+      </div>
+    </div>
+  </div>
+
   <!-- SEQUENTIAL FLIGHT DETAILS POP-UP MODAL (STEP 1: CEBU PACIFIC -> STEP 2: PAL) -->
   <div id="flightIntroModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div id="flightIntroCard" class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop">
-      <!-- Content injected dynamically by JS -->
-    </div>
+    <div id="flightIntroCard" class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop"></div>
   </div>
 
   <!-- HERO HEADER -->
@@ -58,9 +175,14 @@
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-rose-50 text-rose-600 border border-rose-200">
           🇸🇬 Custom Travel Itinerary • 4 Pax
         </span>
-        <span class="font-mono-code text-xs font-semibold text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
-          Dec 26, 2026 – Jan 2, 2027
-        </span>
+        <div class="flex items-center gap-2">
+          <button onclick="openDocsDrawer()" class="text-xs font-bold bg-slate-900 hover:bg-rose-600 text-white px-3 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1.5">
+            📂 View Docs
+          </button>
+          <span class="font-mono-code text-xs font-semibold text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+            Dec 26, 2026 – Jan 2, 2027
+          </span>
+        </div>
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
@@ -116,9 +238,10 @@
             <p class="font-extrabold text-slate-900 text-base">Flight 5J 803 • MNL (T3) → SIN (T4)</p>
             <p class="text-xs text-slate-700 mt-1">Depart: <strong>Dec 26, 2026 • 8:20 PM</strong></p>
             <p class="text-xs text-slate-700">Arrive: <strong>Dec 27, 2026 • 12:10 AM</strong> (3h 50m)</p>
-            <div class="mt-3 pt-2.5 border-t border-amber-200/70 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <div class="mt-3 pt-2.5 border-t border-amber-200/70 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
               <span class="bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded">✅ PH Travel Tax PAID (₱6,480)</span>
               <span class="bg-white text-slate-700 border border-slate-200 px-2 py-0.5 rounded">GO Easy • 20kg + 7kg</span>
+              <button onclick="openDocViewer('CebpacDynia.pdf', 'pdf', 'Cebu Pacific 5J 803 (MNL → SIN)', 'Ref: RJ39XP • Dec 26, 2026')" class="ml-auto bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-0.5 rounded font-bold transition">View E-Ticket</button>
             </div>
           </div>
 
@@ -134,9 +257,10 @@
             <p class="font-extrabold text-slate-900 text-base">Flight PR 502 • SIN (T2) → MNL (T1)</p>
             <p class="text-xs text-slate-700 mt-1">Depart: <strong>Jan 2, 2027 • 8:45 PM</strong></p>
             <p class="text-xs text-slate-700">Arrive: <strong>Jan 3, 2027 • 12:40 AM (+1)</strong> (3h 55m)</p>
-            <div class="mt-3 pt-2.5 border-t border-sky-200/70 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <div class="mt-3 pt-2.5 border-t border-sky-200/70 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
               <span class="bg-white text-slate-700 border border-slate-200 px-2 py-0.5 rounded">Booking ID: 1808833185</span>
               <span class="bg-white text-slate-700 border border-slate-200 px-2 py-0.5 rounded">Economy • 30kg + 7kg</span>
+              <button onclick="openDocViewer('PAL%20ETICKET.pdf', 'pdf', 'Philippine Airlines PR 502 (SIN → MNL)', 'Ref: FI8BAV • Jan 2, 2027')" class="ml-auto bg-blue-900 hover:bg-blue-800 text-white px-2.5 py-0.5 rounded font-bold transition">View E-Ticket</button>
             </div>
           </div>
         </div>
@@ -148,32 +272,67 @@
               <tr>
                 <th class="py-2.5 px-3">Passenger Name</th>
                 <th class="py-2.5 px-3">MNL → SIN (5J 803)</th>
-                <th class="py-2.5 px-3">SIN → MNL (PR 502)</th>
+                <th class="py-2.5 px-3">SIN → MNL (PR 502) & Ticket No.</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 bg-white">
               <tr>
                 <td class="py-2 px-3 font-bold text-slate-900">Ms. Dynia Adriano <span class="text-[11px] text-slate-500 font-normal">(Adult)</span></td>
                 <td class="py-2 px-3 font-mono-code font-semibold text-amber-700">Seat 31E • 20kg + 7kg</td>
-                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43A • 30kg + 7kg</td>
+                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43A • 30kg <span class="block text-[10px] text-slate-500 font-normal">Tkt: 0795889938883</span></td>
               </tr>
               <tr>
                 <td class="py-2 px-3 font-bold text-slate-900">Mr. John Arnel Santos <span class="text-[11px] text-slate-500 font-normal">(Adult)</span></td>
                 <td class="py-2 px-3 font-mono-code font-semibold text-amber-700">Seat 31C • 20kg + 7kg</td>
-                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43B • 30kg + 7kg</td>
+                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43B • 30kg <span class="block text-[10px] text-slate-500 font-normal">Tkt: 0795889938884</span></td>
               </tr>
               <tr>
                 <td class="py-2 px-3 font-bold text-slate-900">Ms. Marife Bacuetes <span class="text-[11px] text-slate-500 font-normal">(Adult)</span></td>
                 <td class="py-2 px-3 font-mono-code font-semibold text-amber-700">Seat 31D • 20kg + 7kg</td>
-                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43J • 30kg + 7kg</td>
+                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43J • 30kg <span class="block text-[10px] text-slate-500 font-normal">Tkt: 0795889938885</span></td>
               </tr>
               <tr>
                 <td class="py-2 px-3 font-bold text-slate-900">Ms. Alexandra Danielle Santos <span class="text-[11px] text-slate-500 font-normal">(Child)</span></td>
                 <td class="py-2 px-3 font-mono-code font-semibold text-amber-700">Seat 31F • 20kg + 7kg</td>
-                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43K • 30kg + 7kg</td>
+                <td class="py-2 px-3 font-mono-code font-semibold text-blue-800">Seat 43K • 30kg <span class="block text-[10px] text-slate-500 font-normal">Tkt: 0795889938886</span></td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMED ACCOMMODATIONS STRIP -->
+    <section class="light-card rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🏨</span>
+          <h2 class="font-extrabold text-sm sm:text-base text-slate-900">Confirmed Accommodations</h2>
+        </div>
+        <button onclick="openDocsDrawer()" class="text-xs font-bold text-rose-600 hover:underline">Open All in Sidebar →</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Dec 26 – Dec 30, 2026</div>
+            <div class="font-extrabold text-slate-900 text-sm">Hotel Imperial</div>
+            <div class="text-[11px] text-slate-500">2 vouchers uploaded</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="openDocViewer('Dec26-Imperial%202.jpg', 'img', 'Hotel Voucher: Imperial (Page 2)', 'Check-in: Dec 26, 2026')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-100 transition">Pg 2</button>
+            <button onclick="openDocViewer('Dec26-Imperial%203.jpg', 'img', 'Hotel Voucher: Imperial (Page 3)', 'Check-in: Dec 26, 2026')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-100 transition">Pg 3</button>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Dec 30 – Jan 2, 2027</div>
+            <div class="font-extrabold text-slate-900 text-sm">Vanda & Clove</div>
+            <div class="text-[11px] text-slate-500">2 vouchers uploaded</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="openDocViewer('Dec30-Vanda.jpg', 'img', 'Hotel Voucher: Vanda', 'Check-in: Dec 30, 2026')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition">Vanda</button>
+            <button onclick="openDocViewer('Dec30-Clove.jpg', 'img', 'Hotel Voucher: Clove', 'Check-in: Dec 30, 2026')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition">Clove</button>
+          </div>
         </div>
       </div>
     </section>
@@ -187,7 +346,7 @@
       <div id="dayTabs" class="grid grid-cols-7 gap-1.5"></div>
     </div>
 
-    <!-- ACTIVE DAY CARD + CHECK ALL PER DAY + NEXT / PREVIOUS BUTTONS -->
+    <!-- ACTIVE DAY CARD -->
     <div id="activeDayContainer"></div>
 
   </main>
@@ -211,12 +370,54 @@
   </div>
 
   <script>
-    // ALWAYS START FRESH ON EVERY PAGE OPEN / REFRESH (NO LOCALSTORAGE)
     let checkedItems = {};
     let introStep = 1;
     let currentDayIndex = 0;
 
-    // 2-STEP FLIGHT INTRO POPUP (CEBU PACIFIC -> PAL)
+    // LEFT-SIDE DRAWER CONTROLS
+    function openDocsDrawer() {
+      const overlay = document.getElementById('docsDrawerOverlay');
+      const drawer = document.getElementById('docsDrawer');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('-translate-x-full');
+      }, 10);
+    }
+
+    function closeDocsDrawer() {
+      const overlay = document.getElementById('docsDrawerOverlay');
+      const drawer = document.getElementById('docsDrawer');
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('-translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 300);
+    }
+
+    // DOCUMENT VIEWER POP-UP MODAL
+    function openDocViewer(fileUrl, type, title, subtitle) {
+      const modal = document.getElementById('docViewerModal');
+      const content = document.getElementById('docViewerContent');
+      document.getElementById('docViewerTitle').textContent = title;
+      document.getElementById('docViewerSubtitle').textContent = subtitle;
+      document.getElementById('docViewerOpenLink').href = fileUrl;
+
+      if (type === 'pdf') {
+        content.innerHTML = `<iframe src="${fileUrl}" class="w-full h-[70vh] rounded-xl border border-slate-300 bg-white"></iframe>`;
+      } else {
+        content.innerHTML = `<img src="${fileUrl}" alt="${title}" class="max-h-[75vh] w-auto rounded-xl shadow-md border border-slate-200 object-contain bg-white" />`;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeDocViewer() {
+      document.getElementById('docViewerModal').classList.add('hidden');
+      document.getElementById('docViewerContent').innerHTML = '';
+    }
+
+    // 2-STEP FLIGHT INTRO POPUP
     function renderFlightIntro() {
       const card = document.getElementById('flightIntroCard');
       card.classList.remove('animate-pop');
@@ -250,8 +451,8 @@
             <div class="pt-2 border-t border-slate-200">
               <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Assigned Seats:</div>
               <div class="font-mono-code text-xs text-slate-800">
-                • Dynia Adriano: <strong>31E</strong> | John Arnel Santos: <strong>31C</strong><br>
-                • Marife Bacuetes: <strong>31D</strong> | Alexandra Santos: <strong>31F</strong>
+- Dynia Adriano: <strong>31E</strong> | John Arnel Santos: <strong>31C</strong><br>
+- Marife Bacuetes: <strong>31D</strong> | Alexandra Santos: <strong>31F</strong>
               </div>
             </div>
           </div>
@@ -283,12 +484,14 @@
             <div class="flex justify-between"><span class="text-slate-500">Departure:</span><span class="font-bold text-slate-900">Jan 2, 2027 • 8:45 PM (Changi T2)</span></div>
             <div class="flex justify-between"><span class="text-slate-500">Arrival:</span><span class="font-bold text-slate-900">Jan 3, 2027 • 12:40 AM (NAIA T1)</span></div>
             <div class="flex justify-between"><span class="text-slate-500">Baggage:</span><span class="font-bold text-slate-900">30kg Checked + 7kg Cabin / pax</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Booking ID:</span><span class="font-mono-code font-bold text-slate-800">1808833185</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Agoda Booking No.:</span><span class="font-mono-code font-bold text-slate-800">1808833185</span></div>
             <div class="pt-2 border-t border-slate-200">
-              <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Assigned Seats:</div>
-              <div class="font-mono-code text-xs text-slate-800">
-                • Dynia Adriano: <strong>43A</strong> | John Arnel Santos: <strong>43B</strong><br>
-                • Marife Bacuetes: <strong>43J</strong> | Alexandra Santos: <strong>43K</strong>
+              <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Seats & Ticket Numbers:</div>
+              <div class="font-mono-code text-[11px] text-slate-800">
+- Dynia Adriano: <strong>43A</strong> (0795889938883)<br>
+- John Arnel Santos: <strong>43B</strong> (0795889938884)<br>
+- Marife Bacuetes: <strong>43J</strong> (0795889938885)<br>
+- Alexandra Santos: <strong>43K</strong> (0795889938886)
               </div>
             </div>
           </div>
@@ -300,20 +503,9 @@
       }
     }
 
-    function nextFlightIntro() {
-      introStep = 2;
-      renderFlightIntro();
-    }
-
-    function finishFlightIntro() {
-      document.getElementById('flightIntroModal').classList.add('hidden');
-    }
-
-    function replayFlightPopup() {
-      introStep = 1;
-      document.getElementById('flightIntroModal').classList.remove('hidden');
-      renderFlightIntro();
-    }
+    function nextFlightIntro() { introStep = 2; renderFlightIntro(); }
+    function finishFlightIntro() { document.getElementById('flightIntroModal').classList.add('hidden'); }
+    function replayFlightPopup() { introStep = 1; document.getElementById('flightIntroModal').classList.remove('hidden'); renderFlightIntro(); }
 
     // 7-DAY SCHEDULE DATA
     const itineraryDays = [
@@ -322,11 +514,11 @@
         dayLabel: "Day 1 - Sunday, Dec 27, 2026",
         status: "CONFIRMED",
         icon: "🦁",
-        title: "Changi Airport Arrival -> Grab to Hotel -> Merlion Park",
+        title: "Changi Airport Arrival -> Grab to Hotel Imperial -> Merlion Park",
         spots: [
           { id: "d1_changi", icon: "🛬", name: "Touchdown Singapore Changi Airport T4 (12:10 AM)", type: "CONFIRMED", note: "Immigration & baggage claim" },
-          { id: "d1_grab", icon: "🚖", name: "Grab Ride from Changi Airport to Hotel", type: "CONFIRMED", note: "6-seater GrabCar for 4 pax + luggage" },
-          { id: "d1_hotel", icon: "🏨", name: "Hotel Check-in & Morning Rest", type: "CONFIRMED", note: "Rest and freshen up after midnight arrival" },
+          { id: "d1_grab", icon: "🚖", name: "Grab Ride from Changi Airport to Hotel Imperial", type: "CONFIRMED", note: "6-seater GrabCar for 4 pax + luggage" },
+          { id: "d1_hotel", icon: "🏨", name: "Hotel Imperial Check-in & Morning Rest", type: "CONFIRMED", note: "Rest and freshen up after midnight arrival" },
           { id: "d1_merlion", icon: "🦁", name: "Merlion Park & Marina Bay Waterfront Walk", type: "CONFIRMED - FREE", note: "Iconic Singapore Merlion photo op!" }
         ],
         foods: [
@@ -371,7 +563,7 @@
         dayLabel: "Day 4 - Wednesday, Dec 30, 2026",
         status: "PROPOSED",
         icon: "📸",
-        title: "Fort Canning Spiral Stairs, library@orchard & Orchard Road",
+        title: "Transfer to Vanda / Clove • Fort Canning & Orchard Road",
         spots: [
           { id: "d4_tunnel", icon: "🌀", name: "Fort Canning Park Tree Tunnel (Spiral Stairs)", type: "FREE", note: "Best visited at 8:30 AM for shorter queue" },
           { id: "d4_library", icon: "📚", name: "library@orchard (Orchard Gateway Level 3 & 4)", type: "FREE", note: "Iconic curved bookshelves photo spot" },
@@ -451,15 +643,7 @@
       const dayObj = itineraryDays[dayIndex];
       const allIds = [...dayObj.spots.map(s => s.id), ...dayObj.foods.map(f => f.id)];
       const shouldCheck = !isDayFullyChecked(dayObj);
-
-      allIds.forEach(id => {
-        if (shouldCheck) {
-          checkedItems[id] = true;
-        } else {
-          delete checkedItems[id];
-        }
-      });
-
+      allIds.forEach(id => shouldCheck ? checkedItems[id] = true : delete checkedItems[id]);
       renderActiveDay();
     }
 
@@ -498,8 +682,7 @@
       const spotsHtml = dayObj.spots.map(item => `
         <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/80 hover:bg-slate-100/90 border border-slate-200/80 cursor-pointer transition">
           <input type="checkbox" class="custom-checkbox mt-1 w-4 h-4 accent-rose-600 rounded cursor-pointer"
-            data-id="${item.id}"
-            ${checkedItems[item.id] ? 'checked' : ''} onchange="toggleCheck(this)">
+            data-id="${item.id}" ${checkedItems[item.id] ? 'checked' : ''} onchange="toggleCheck(this)">
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-base">${item.icon}</span>
@@ -514,8 +697,7 @@
       const foodsHtml = dayObj.foods.map(food => `
         <label class="flex items-start gap-3 p-2.5 rounded-xl bg-amber-50/60 hover:bg-amber-100/60 border border-amber-200/80 cursor-pointer transition">
           <input type="checkbox" class="custom-checkbox mt-1 w-4 h-4 accent-amber-600 rounded cursor-pointer"
-            data-id="${food.id}"
-            ${checkedItems[food.id] ? 'checked' : ''} onchange="toggleCheck(this)">
+            data-id="${food.id}" ${checkedItems[food.id] ? 'checked' : ''} onchange="toggleCheck(this)">
           <div class="flex-1">
             <div class="flex items-center gap-1.5">
               <span class="text-sm">${food.icon}</span>
@@ -541,9 +723,7 @@
           <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
             <button onclick="prevDay()" ${isFirst ? 'disabled' : ''}
               class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
-                isFirst
-                  ? 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
+                isFirst ? 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
               }">
               ← Previous Day
             </button>
@@ -567,9 +747,7 @@
             <div class="flex items-center gap-2">
               <button onclick="toggleCheckAllForDay(${currentDayIndex})"
                 class="text-xs font-extrabold px-3 py-1.5 rounded-xl border transition ${
-                  allCheckedThisDay
-                    ? 'bg-slate-800 text-white border-slate-800 hover:bg-slate-700'
-                    : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                  allCheckedThisDay ? 'bg-slate-800 text-white border-slate-800 hover:bg-slate-700' : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
                 }">
                 ${allCheckedThisDay ? '☑ Uncheck Day' : '☐ Check All Day'}
               </button>
@@ -584,25 +762,18 @@
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">📍 Spots & Activities</div>
               <div class="space-y-2">${spotsHtml}</div>
             </div>
-
             <div>
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 mb-2">🍽️ Must-Try Food Stops</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${foodsHtml}</div>
             </div>
           </div>
-
           ${navFooterHtml}
         </article>
       `;
-
       updateProgress();
     }
 
-    function goToDay(index) {
-      currentDayIndex = index;
-      renderActiveDay();
-    }
-
+    function goToDay(index) { currentDayIndex = index; renderActiveDay(); }
     function nextDay() {
       if (currentDayIndex < itineraryDays.length - 1) {
         currentDayIndex++;
@@ -610,7 +781,6 @@
         document.getElementById('dayTabs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
-
     function prevDay() {
       if (currentDayIndex > 0) {
         currentDayIndex--;
@@ -618,47 +788,29 @@
         document.getElementById('dayTabs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
-
     function toggleCheck(el) {
-      const id = el.dataset.id;
-      if (el.checked) {
-        checkedItems[id] = true;
-      } else {
-        delete checkedItems[id];
-      }
+      el.checked ? checkedItems[el.dataset.id] = true : delete checkedItems[el.dataset.id];
       renderActiveDay();
     }
-
     function updateProgress() {
       let total = 0;
-      itineraryDays.forEach(d => {
-        total += d.spots.length + d.foods.length;
-      });
+      itineraryDays.forEach(d => total += d.spots.length + d.foods.length);
       const checkedCount = Object.keys(checkedItems).length;
       const pct = total ? Math.round((checkedCount / total) * 100) : 0;
-
       document.getElementById('progressText').textContent = `${checkedCount} / ${total} Selected (${pct}%)`;
       document.getElementById('progressBar').style.width = `${pct}%`;
     }
-
     function toggleFlights() {
       const body = document.getElementById('flightDetailsBody');
       const chev = document.getElementById('flightChevron');
       body.classList.toggle('hidden');
       chev.textContent = body.classList.contains('hidden') ? 'Show ▼' : 'Hide ▲';
     }
+    function resetSelections() { checkedItems = {}; currentDayIndex = 0; renderActiveDay(); }
 
-    function resetSelections() {
-      checkedItems = {};
-      currentDayIndex = 0;
-      renderActiveDay();
-    }
-
-    // PURE JSPDF VECTOR GENERATOR (NO BLANK PAGES, STARTS AT TOP OF PAGE 1)
     function generatePDF() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-
       const margin = 14;
       const pageWidth = doc.internal.pageSize.getWidth();
       const pageHeight = doc.internal.pageSize.getHeight();
@@ -666,13 +818,9 @@
       let y = 16;
 
       function checkPageBreak(neededHeight) {
-        if (y + neededHeight > pageHeight - 14) {
-          doc.addPage();
-          y = 16;
-        }
+        if (y + neededHeight > pageHeight - 14) { doc.addPage(); y = 16; }
       }
 
-      // Top Header Banner
       doc.setFillColor(225, 29, 72);
       doc.rect(margin, y - 5, maxWidth, 16, 'F');
       doc.setTextColor(255, 255, 255);
@@ -684,7 +832,6 @@
       doc.text('7-Day Singapore Adventure (Dec 26, 2026 - Jan 2, 2027) | 4 Pax', margin + 4, y + 8);
       y += 17;
 
-      // Flights Summary Box
       doc.setFillColor(248, 250, 252);
       doc.setDrawColor(203, 213, 225);
       doc.roundedRect(margin, y, maxWidth, 43, 2, 2, 'FD');
@@ -700,11 +847,11 @@
       doc.text('Return: Philippine Airlines PR 502 (Ref: FI8BAV) | Jan 2, 8:45 PM SIN T2 -> Jan 3, 12:40 AM MNL T1 | 30kg + 7kg', margin + 3, y + 15);
 
       const rows = [
-        ['Passenger Name', '5J 803 (MNL-SIN)', 'PR 502 (SIN-MNL)'],
-        ['Ms. Dynia Adriano (Adult)', 'Seat 31E (20kg)', 'Seat 43A (30kg)'],
-        ['Mr. John Arnel Santos (Adult)', 'Seat 31C (20kg)', 'Seat 43B (30kg)'],
-        ['Ms. Marife Bacuetes (Adult)', 'Seat 31D (20kg)', 'Seat 43J (30kg)'],
-        ['Ms. Alexandra Danielle Santos (Child)', 'Seat 31F (20kg)', 'Seat 43K (30kg)']
+        ['Passenger Name', '5J 803 (MNL-SIN)', 'PR 502 (SIN-MNL) & Ticket'],
+        ['Ms. Dynia Adriano (Adult)', 'Seat 31E (20kg)', 'Seat 43A (0795889938883)'],
+        ['Mr. John Arnel Santos (Adult)', 'Seat 31C (20kg)', 'Seat 43B (0795889938884)'],
+        ['Ms. Marife Bacuetes (Adult)', 'Seat 31D (20kg)', 'Seat 43J (0795889938885)'],
+        ['Ms. Alexandra Danielle Santos (Child)', 'Seat 31F (20kg)', 'Seat 43K (0795889938886)']
       ];
 
       let ty = y + 18.5;
@@ -718,33 +865,26 @@
         }
         doc.setFontSize(7.8);
         doc.text(row[0], margin + 5, ty + 3.2);
-        doc.text(row[1], margin + 95, ty + 3.2);
-        doc.text(row[2], margin + 140, ty + 3.2);
+        doc.text(row[1], margin + 90, ty + 3.2);
+        doc.text(row[2], margin + 125, ty + 3.2);
         ty += 4.5;
       });
 
       y += 49;
 
-      // Section Header
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10.5);
       doc.setTextColor(15, 23, 42);
       doc.text('SELECTED & CONFIRMED DAILY ITINERARY', margin, y);
       y += 5;
 
-      // Itinerary Days Loop
       itineraryDays.forEach(dayObj => {
         const selectedSpots = dayObj.spots.filter(s => checkedItems[s.id]);
         const selectedFoods = dayObj.foods.filter(f => checkedItems[f.id]);
-
-        const spotsToPrint = selectedSpots.length > 0
-          ? selectedSpots
-          : (dayObj.status === 'CONFIRMED' ? dayObj.spots : []);
-
+        const spotsToPrint = selectedSpots.length > 0 ? selectedSpots : (dayObj.status === 'CONFIRMED' ? dayObj.spots : []);
         if (spotsToPrint.length === 0 && selectedFoods.length === 0) return;
 
-        const totalLines = 2 + spotsToPrint.length + selectedFoods.length;
-        checkPageBreak(totalLines * 5 + 8);
+        checkPageBreak((2 + spotsToPrint.length + selectedFoods.length) * 5 + 8);
 
         if (dayObj.status === 'CONFIRMED') {
           doc.setFillColor(236, 253, 245);
@@ -759,7 +899,6 @@
         doc.setFontSize(8);
         doc.setTextColor(dayObj.status === 'CONFIRMED' ? 5 : 225, dayObj.status === 'CONFIRMED' ? 150 : 29, dayObj.status === 'CONFIRMED' ? 105 : 72);
         doc.text(`${dayObj.dayLabel.toUpperCase()} [${dayObj.status}]`, margin + 3, y + 4);
-
         doc.setFontSize(9);
         doc.setTextColor(15, 23, 42);
         doc.text(dayObj.title, margin + 3, y + 8.5);
@@ -770,8 +909,7 @@
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(8.2);
           doc.setTextColor(30, 41, 59);
-          const line = `[x] ${s.name}  (${s.type})`;
-          const split = doc.splitTextToSize(line, maxWidth - 6);
+          const split = doc.splitTextToSize(`[x] ${s.name}  (${s.type})`, maxWidth - 6);
           doc.text(split, margin + 4, y);
           y += split.length * 4.3;
         });
@@ -781,8 +919,7 @@
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8.2);
           doc.setTextColor(146, 64, 14);
-          const line = `[FOOD] ${f.name}`;
-          const split = doc.splitTextToSize(line, maxWidth - 6);
+          const split = doc.splitTextToSize(`[FOOD] ${f.name}`, maxWidth - 6);
           doc.text(split, margin + 4, y);
           y += split.length * 4.3;
         });
@@ -793,7 +930,6 @@
       doc.save('Singapore-Itinerary-Dynia-Santos.pdf');
     }
 
-    // Initialize fresh on load
     renderFlightIntro();
     renderActiveDay();
   </script>
