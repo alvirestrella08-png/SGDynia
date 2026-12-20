@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Singapore & JB Trip Itinerary</title>
+  <title>Singapore & Malaysia Trip Itinerary</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
@@ -13,22 +13,45 @@
 </head>
 <body class="min-h-screen pb-16">
 
-  <!-- Left-side Floating Docs & Vouchers Tab -->
-  <button onclick="toggleDrawer(true)" class="fixed left-0 top-1/2 -translate-y-1/2 z-40 bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-5 rounded-r-xl shadow-lg font-semibold text-xs tracking-wider vertical-tab flex items-center gap-2 transition">
-    📄 Docs & Vouchers
+  <!-- Sticky Top Bar for Docs & Vouchers -->
+  <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between shadow-sm">
+    <button onclick="toggleNavDrawer(true)" class="flex items-center gap-2 text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+      ☰ Days Menu
+    </button>
+    <span class="text-xs font-extrabold tracking-tight text-slate-900 hidden sm:inline">Singapore & Malaysia</span>
+    <button onclick="toggleDocsDrawer(true)" class="flex items-center gap-1.5 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-full shadow-sm transition">
+      📄 Docs & Vouchers
+    </button>
+  </nav>
+
+  <!-- Left-side Floating Tab for Days (Day 1 - Last Day) -->
+  <button onclick="toggleNavDrawer(true)" class="fixed left-0 top-1/2 -translate-y-1/2 z-30 bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-5 rounded-r-xl shadow-lg font-semibold text-xs tracking-wider vertical-tab flex items-center gap-2 transition">
+    📅 Day 1–8
   </button>
 
-  <!-- Left Drawer Overlay -->
-  <div id="drawerOverlay" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/40 z-40 hidden"></div>
+  <!-- Shared Overlay -->
+  <div id="drawerOverlay" onclick="closeAllDrawers()" class="fixed inset-0 bg-black/40 z-40 hidden"></div>
 
-  <!-- Left Drawer -->
-  <aside id="docsDrawer" class="fixed left-0 top-0 h-full w-80 max-w-[85vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+  <!-- Left Drawer: Day 1 to Last Day Navigation -->
+  <aside id="navDrawer" class="fixed left-0 top-0 h-full w-72 max-w-[82vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b flex items-center justify-between bg-slate-900 text-white">
+      <div>
+        <h2 class="font-bold text-sm">Itinerary Pages</h2>
+        <p class="text-[11px] text-slate-300">Singapore & Malaysia</p>
+      </div>
+      <button onclick="toggleNavDrawer(false)" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-lg">&times;</button>
+    </div>
+    <div class="p-3 overflow-y-auto flex-1 space-y-1.5" id="navList"></div>
+  </aside>
+
+  <!-- Right Drawer: Docs & Vouchers -->
+  <aside id="docsDrawer" class="fixed right-0 top-0 h-full w-80 max-w-[85vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-4 border-b flex items-center justify-between bg-slate-900 text-white">
       <div>
         <h2 class="font-bold text-sm">Docs & Vouchers</h2>
         <p class="text-[11px] text-slate-300">Tap any file to preview</p>
       </div>
-      <button onclick="toggleDrawer(false)" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-lg">&times;</button>
+      <button onclick="toggleDocsDrawer(false)" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-lg">&times;</button>
     </div>
     <div class="p-4 overflow-y-auto flex-1 space-y-3" id="docsList"></div>
   </aside>
@@ -51,39 +74,73 @@
   </div>
 
   <!-- Main Content -->
-  <div id="printArea" class="max-w-3xl mx-auto px-4 pt-8">
-    <!-- Header -->
-    <header class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center mb-6">
-      <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full mb-2">Dec 26, 2026 – Jan 2, 2027</span>
-      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Singapore & Johor Bahru</h1>
-      <p class="text-xs text-slate-500 mt-1">Ms. Dynia Adriano • Mr. John Arnel Santos • Ms. Marife Bacuetes • Ms. Alexandra Danielle Santos</p>
-      <div class="mt-4 flex flex-wrap justify-center gap-2">
-        <button onclick="downloadPDF()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">Download PDF</button>
-        <button onclick="toggleDrawer(true)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-4 py-2 rounded-lg">View E-Tickets & Vouchers</button>
-      </div>
-    </header>
+  <div id="printArea" class="max-w-3xl mx-auto px-4 pt-6">
+    <!-- Main Page / Overview -->
+    <section id="overviewPage">
+      <header class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 mb-6">
+        <div class="relative h-44 sm:h-52 bg-slate-200">
+          <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=80" alt="Marina Bay Sands Singapore" class="w-full h-full object-cover opacity-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent flex flex-col justify-end p-5 text-white">
+            <span class="inline-block w-fit bg-emerald-500/90 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full mb-1.5">Dec 26, 2026 – Jan 2, 2027</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Singapore & Malaysia</h1>
+            <p class="text-[11px] sm:text-xs text-slate-200 mt-1">Ms. Dynia Adriano • Mr. John Arnel Santos • Ms. Marife Bacuetes • Ms. Alexandra Danielle Santos</p>
+          </div>
+        </div>
+        <div class="p-4 flex flex-wrap justify-center gap-2 bg-white">
+          <button onclick="showPage(0)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Start Day 1 →</button>
+          <button onclick="toggleDocsDrawer(true)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-4 py-2 rounded-lg">View E-Tickets & Vouchers</button>
+          <button onclick="downloadPDF()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">Download PDF</button>
+        </div>
+      </header>
 
-    <!-- Flight Summary -->
-    <section class="grid sm:grid-cols-2 gap-3 mb-6">
-      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-        <div class="text-[11px] font-bold text-amber-600 uppercase">Outbound • Ref: RJ39XP</div>
-        <div class="font-bold text-sm mt-0.5">Cebu Pacific 5J 803</div>
-        <div class="text-xs text-slate-600 mt-1">Dec 26, 8:20 PM MNL T3 → Dec 27, 12:10 AM SIN T4</div>
-      </div>
-      <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-        <div class="text-[11px] font-bold text-sky-600 uppercase">Return • Ref: FI8BAV</div>
-        <div class="font-bold text-sm mt-0.5">Philippine Airlines PR 502</div>
-        <div class="text-xs text-slate-600 mt-1">Jan 2, 8:45 PM SIN T2 → Jan 3, 12:40 AM MNL T1</div>
-      </div>
+      <!-- Flight Summary -->
+      <section class="grid sm:grid-cols-2 gap-3 mb-6">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-bold text-amber-600 uppercase">Outbound • Ref: RJ39XP</div>
+          <div class="font-bold text-sm mt-0.5">Cebu Pacific 5J 803</div>
+          <div class="text-xs text-slate-600 mt-1">Dec 26, 8:20 PM MNL T3 → Dec 27, 12:10 AM SIN T4</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-bold text-sky-600 uppercase">Return • Ref: FI8BAV</div>
+          <div class="font-bold text-sm mt-0.5">Philippine Airlines PR 502</div>
+          <div class="text-xs text-slate-600 mt-1">Jan 2, 8:45 PM SIN T2 → Jan 3, 12:40 AM MNL T1</div>
+        </div>
+      </section>
+
+      <!-- Light Photo Highlights Grid -->
+      <section class="mb-6">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Trip Highlights</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1506351421178-63b52a2d2562?auto=format&fit=crop&w=600&q=75" alt="Merlion Singapore" class="w-full h-24 object-cover" />
+            <div class="p-2 text-[11px] font-bold text-slate-700 text-center">Merlion Park</div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1508964942454-1a56651d54ac?auto=format&fit=crop&w=600&q=75" alt="Gardens by the Bay" class="w-full h-24 object-cover" />
+            <div class="p-2 text-[11px] font-bold text-slate-700 text-center">Gardens by the Bay</div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=600&q=75" alt="Marina Bay Sands" class="w-full h-24 object-cover" />
+            <div class="p-2 text-[11px] font-bold text-slate-700 text-center">Marina Bay Sands</div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+            <img src="https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=600&q=75" alt="Universal Studios & LEGOLAND" class="w-full h-24 object-cover" />
+            <div class="p-2 text-[11px] font-bold text-slate-700 text-center">USS & LEGOLAND</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Jump Cards -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="overviewDaysGrid"></section>
     </section>
 
-    <!-- Itinerary Days -->
-    <main id="itineraryContainer" class="space-y-4"></main>
+    <!-- Single-Day Page Container -->
+    <main id="dayPageContainer" class="hidden"></main>
   </div>
 
   <script>
     const documents = [
-      { title: "Cebu Pacific 5J 803 (MNL → SIN)", sub: "Ref: RJ39XP • Dec 26, 2026", url: "CebpacDynia.pdf", type: "pdf" },
+      { title: "Cebu Pacific 5J 803 (MNL → SIN)", sub: "Ref: RJ39XP • Dec 26, 2026", url: "RJ39XP_CEBUPACIFIC_12_10_2026.pdf", type: "pdf" },
       { title: "PAL PR 502 (SIN → MNL)", sub: "Ref: FI8BAV • Agoda: 1808833185", url: "PAL%20ETICKET.pdf", type: "pdf" },
       { title: "Hotel Imperial Voucher 1", sub: "Dec 26–30, 2026", url: "Dec26-Imperial%202.jpg", type: "img" },
       { title: "Hotel Imperial Voucher 2", sub: "Dec 26–30, 2026", url: "Dec26-Imperial%203.jpg", type: "img" },
@@ -95,7 +152,8 @@
       {
         day: "Day 1",
         date: "Dec 26, 2026 (Midnight Dec 27)",
-        title: "Arrival & Transfer to Hotel",
+        title: "Arrival & Rest",
+        image: "https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=1000&q=75",
         centered: true,
         fixed: [
           { text: "Arrive at Changi Airport Terminal 4 (12:10 AM, Dec 27)", tag: "Flight" },
@@ -108,6 +166,7 @@
         day: "Day 2",
         date: "Dec 27, 2026",
         title: "Iconic Singapore & Hawker Night",
+        image: "https://images.unsplash.com/photo-1508964942454-1a56651d54ac?auto=format&fit=crop&w=1000&q=75",
         fixed: [
           { text: "Merlion Park Photo Stop", tag: "Free" },
           { text: "Gardens by the Bay (Flower Dome & Cloud Forest / Supertree Grove)", tag: "Paid" },
@@ -122,20 +181,20 @@
       {
         day: "Day 3",
         date: "Dec 28, 2026",
-        title: "Byahe Going to Johor Bahru",
+        title: "Transfer to Johor Bahru (Chill Day)",
+        image: "",
         fixed: [
           { text: "Transfer / Border Crossing going to Johor Bahru, Malaysia", tag: "Paid" },
-          { text: "Check-in at Hotel near LEGOLAND Malaysia", tag: "Hotel" }
+          { text: "Check-in & chill lang muna sa hotel", tag: "Hotel" },
+          { text: "Activities: Pending", tag: "Pending" }
         ],
-        optional: [
-          { text: "Mall of Medini Dinner & Grocery Run", tag: "Food" },
-          { text: "Puteri Harbour Evening Stroll", tag: "Free" }
-        ]
+        optional: []
       },
       {
         day: "Day 4",
         date: "Dec 29, 2026",
         title: "LEGOLAND Malaysia Full Day",
+        image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=75",
         fixed: [
           { text: "Full Day at LEGOLAND Malaysia Theme Park", tag: "Paid" }
         ],
@@ -148,49 +207,51 @@
         day: "Day 5",
         date: "Dec 30, 2026",
         title: "Return to Singapore",
+        image: "",
         fixed: [
           { text: "Check-out from JB Hotel & Transfer back to Singapore", tag: "Paid" },
-          { text: "Check-in at Vanda / Clove", tag: "Hotel" }
+          { text: "Check-in at Vanda / Clove", tag: "Hotel" },
+          { text: "Activities: Pending", tag: "Pending" }
         ],
-        optional: [
-          { text: "Bugis Street / Mustafa Centre Shopping", tag: "Free" },
-          { text: "Chinatown Food Street Dinner", tag: "Food" }
-        ]
+        optional: []
       },
       {
         day: "Day 6",
         date: "Dec 31, 2026",
         title: "Universal Studios & New Year's Eve",
+        image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=75",
         fixed: [
           { text: "Full Day at Universal Studios Singapore (Sentosa)", tag: "Paid" },
           { text: "Marina Bay for New Year's Eve Countdown & Fireworks", tag: "Free" }
         ],
         optional: [
+          { text: "Top NYE Spot: Merlion Park (iconic MBS view, arrive early)", tag: "Free" },
+          { text: "Top NYE Spot: Marina Barrage (spacious, picnic vibe)", tag: "Free" },
+          { text: "Top NYE Spot: Helix Bridge (close-up waterfront view)", tag: "Free" },
+          { text: "Top NYE Spot: Esplanade Waterfront / One Fullerton", tag: "Free" },
           { text: "Skyline Luge Sentosa (before leaving Sentosa)", tag: "Paid" }
         ]
       },
       {
         day: "Day 7",
         date: "Jan 1, 2027",
-        title: "Full Rest & Slight Gala",
+        title: "New Year's Day",
+        image: "",
         fixed: [
-          { text: "Slow Morning / Full Rest at Hotel", tag: "Free" }
+          { text: "Activities: Pending", tag: "Pending" }
         ],
-        optional: [
-          { text: "Haji Lane & Sultan Mosque (Kampong Glam)", tag: "Free" },
-          { text: "Orchard Road Stroll / Café Hopping", tag: "Food" },
-          { text: "Old Hill Street Police Station Photo Stop", tag: "Free" },
-          { text: "Chinatown Souvenir Shopping", tag: "Food" }
-        ]
+        optional: []
       },
       {
         day: "Day 8",
         date: "Jan 2, 2027",
-        title: "Jewel Changi & Departure",
+        title: "Mall, Jewel Changi & Departure",
+        image: "https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=1000&q=75",
         fixed: [
           { text: "12:00 PM Hotel Check-out", tag: "Hotel" },
-          { text: "Going to Jewel Changi Airport", tag: "Paid" },
-          { text: "Explore Airport & Mandatory Rain Vortex", tag: "Free" },
+          { text: "Baggage Storage: Pending", tag: "Pending" },
+          { text: "Punta sa Mall / Jewel Changi Airport", tag: "Paid" },
+          { text: "Explore & Mandatory Rain Vortex", tag: "Free" },
           { text: "Check-in at SIN T2 for PAL PR 502 (8:45 PM Departure)", tag: "Flight" }
         ],
         optional: [
@@ -200,9 +261,10 @@
       }
     ];
 
-    function toggleDrawer(open) {
-      const drawer = document.getElementById("docsDrawer");
+    function toggleNavDrawer(open) {
+      const drawer = document.getElementById("navDrawer");
       const overlay = document.getElementById("drawerOverlay");
+      document.getElementById("docsDrawer").classList.add("translate-x-full");
       if (open) {
         drawer.classList.remove("-translate-x-full");
         overlay.classList.remove("hidden");
@@ -210,6 +272,24 @@
         drawer.classList.add("-translate-x-full");
         overlay.classList.add("hidden");
       }
+    }
+
+    function toggleDocsDrawer(open) {
+      const drawer = document.getElementById("docsDrawer");
+      const overlay = document.getElementById("drawerOverlay");
+      document.getElementById("navDrawer").classList.add("-translate-x-full");
+      if (open) {
+        drawer.classList.remove("translate-x-full");
+        overlay.classList.remove("hidden");
+      } else {
+        drawer.classList.add("translate-x-full");
+        overlay.classList.add("hidden");
+      }
+    }
+
+    function closeAllDrawers() {
+      toggleNavDrawer(false);
+      toggleDocsDrawer(false);
     }
 
     function openPreview(doc) {
@@ -236,12 +316,21 @@
       const el = document.getElementById("printArea");
       html2pdf().set({
         margin: 0.4,
-        filename: "Singapore-JB-Itinerary.pdf",
+        filename: "Singapore-Malaysia-Itinerary.pdf",
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2 },
         jsPDF: { unit: "in", format: "letter", orientation: "portrait" }
       }).from(el).save();
     }
+
+    const tagClass = t => ({
+      Paid: "bg-amber-50 text-amber-700",
+      Free: "bg-emerald-50 text-emerald-700",
+      Food: "bg-orange-50 text-orange-700",
+      Flight: "bg-sky-50 text-sky-700",
+      Hotel: "bg-indigo-50 text-indigo-700",
+      Pending: "bg-slate-200 text-slate-600"
+    }[t] || "bg-slate-100 text-slate-600");
 
     // Render Docs
     const docsList = document.getElementById("docsList");
@@ -260,19 +349,46 @@
       docsList.appendChild(btn);
     });
 
-    // Render Itinerary
-    const container = document.getElementById("itineraryContainer");
-    const tagClass = t => ({
-      Paid: "bg-amber-50 text-amber-700",
-      Free: "bg-emerald-50 text-emerald-700",
-      Food: "bg-orange-50 text-orange-700",
-      Flight: "bg-sky-50 text-sky-700",
-      Hotel: "bg-indigo-50 text-indigo-700"
-    }[t] || "bg-slate-100 text-slate-600");
+    // Render Left Navigation & Overview Cards
+    const navList = document.getElementById("navList");
+    const overviewDaysGrid = document.getElementById("overviewDaysGrid");
+
+    const homeBtn = document.createElement("button");
+    homeBtn.className = "w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-900 hover:bg-slate-200 transition";
+    homeBtn.textContent = "🏠 Main Page (SG & Malaysia)";
+    homeBtn.onclick = () => { showOverview(); toggleNavDrawer(false); };
+    navList.appendChild(homeBtn);
 
     itineraryDays.forEach((d, idx) => {
-      const card = document.createElement("section");
-      card.className = `bg-white rounded-2xl p-5 border border-slate-200 shadow-sm ${d.centered ? 'text-center' : ''}`;
+      const nBtn = document.createElement("button");
+      nBtn.className = "w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 transition border border-transparent hover:border-slate-200";
+      nBtn.innerHTML = `<div class="text-xs font-bold text-slate-900">${d.day} • ${d.title}</div><div class="text-[11px] text-slate-500">${d.date}</div>`;
+      nBtn.onclick = () => { showPage(idx); toggleNavDrawer(false); };
+      navList.appendChild(nBtn);
+
+      const gCard = document.createElement("button");
+      gCard.className = "bg-white p-3 rounded-xl border border-slate-200 shadow-sm hover:border-slate-400 text-left transition";
+      gCard.innerHTML = `<div class="text-[10px] font-bold uppercase text-emerald-600">${d.day}</div><div class="text-xs font-bold text-slate-900 truncate">${d.title}</div><div class="text-[10px] text-slate-500 truncate">${d.date}</div>`;
+      gCard.onclick = () => showPage(idx);
+      overviewDaysGrid.appendChild(gCard);
+    });
+
+    function showOverview() {
+      document.getElementById("overviewPage").classList.remove("hidden");
+      document.getElementById("dayPageContainer").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showPage(idx) {
+      const d = itineraryDays[idx];
+      document.getElementById("overviewPage").classList.add("hidden");
+      const container = document.getElementById("dayPageContainer");
+      container.classList.remove("hidden");
+
+      const bannerHtml = d.image ? `
+        <div class="h-44 sm:h-52 w-full bg-slate-200 overflow-hidden">
+          <img src="${d.image}" alt="${d.title}" class="w-full h-full object-cover opacity-90" />
+        </div>` : "";
 
       const fixedHtml = `
         <ul class="space-y-2 ${d.centered ? 'inline-block text-left mx-auto' : ''}">
@@ -288,8 +404,8 @@
         </ul>`;
 
       const optionalHtml = d.optional && d.optional.length ? `
-        <div class="mt-4 pt-3 border-t border-dashed border-slate-200 ${d.centered ? 'text-left' : ''}">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Optional — Pili kayo ng gusto idagdag:</div>
+        <div class="mt-5 pt-4 border-t border-dashed border-slate-200 ${d.centered ? 'text-left' : ''}">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Optional / Top Spot Suggestions:</div>
           <ul class="space-y-2">
             ${d.optional.map((item, i) => `
               <li class="flex items-start gap-2.5 text-sm text-slate-600">
@@ -303,17 +419,32 @@
           </ul>
         </div>` : "";
 
-      card.innerHTML = `
-        <div class="${d.centered ? 'flex flex-col items-center' : 'flex items-center justify-between'} mb-3">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${d.day} • ${d.date}</span>
-            <h2 class="text-lg font-bold text-slate-900">${d.title}</h2>
+      const prevBtn = idx > 0
+        ? `<button onclick="showPage(${idx - 1})" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-4 py-2 rounded-lg">← ${itineraryDays[idx - 1].day}</button>`
+        : `<button onclick="showOverview()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-4 py-2 rounded-lg">← Overview</button>`;
+
+      const nextBtn = idx < itineraryDays.length - 1
+        ? `<button onclick="showPage(${idx + 1})" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">${itineraryDays[idx + 1].day} →</button>`
+        : `<button onclick="showOverview()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Back to Overview</button>`;
+
+      container.innerHTML = `
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+          ${bannerHtml}
+          <div class="p-6 ${d.centered ? 'text-center' : ''}">
+            <div class="mb-4">
+              <span class="inline-block bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">${d.day} • ${d.date}</span>
+              <h2 class="text-2xl font-extrabold text-slate-900">${d.title}</h2>
+            </div>
+            ${fixedHtml}
+            ${optionalHtml}
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              ${prevBtn}
+              ${nextBtn}
+            </div>
           </div>
-        </div>
-        ${fixedHtml}
-        ${optionalHtml}`;
-      container.appendChild(card);
-    });
+        </article>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   </script>
 </body>
 </html>
